@@ -1,0 +1,101 @@
+[
+  {"name": "Spinach Omelette", "emoji": "🍳", "calories": 320, "protein_g": 22, "time_min": 10, "tags": ["vegetarian", "low-carb", "quick"], "allergens": ["eggs", "dairy"],
+   "photo_queries": ["omelette", "spanish tortilla"],
+   "ingredients": [{"item": "eggs", "qty": 3, "unit": "pcs"}, {"item": "spinach", "qty": 60, "unit": "g"}, {"item": "cheese", "qty": 20, "unit": "g"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Finely chop the onion and roughly chop the spinach.", "Whisk the eggs with a pinch of salt and pepper.", "Heat a little oil in a pan and soften the onion for 2 minutes.", "Add the spinach and stir until it wilts (about 1 minute).", "Pour in the eggs, tilt the pan to spread them and cook on medium heat for 2 minutes.", "Sprinkle the cheese on one half, fold the omelette and cook 1 more minute."]},
+
+  {"name": "Egg Fried Rice with Spinach", "emoji": "🍚", "calories": 480, "protein_g": 18, "time_min": 20, "tags": ["vegetarian", "quick"], "allergens": ["eggs", "soy"],
+   "photo_queries": ["egg fried rice", "fried rice", "nasi lemak"],
+   "ingredients": [{"item": "rice", "qty": 80, "unit": "g"}, {"item": "eggs", "qty": 2, "unit": "pcs"}, {"item": "spinach", "qty": 50, "unit": "g"}, {"item": "soy sauce", "qty": 15, "unit": "ml"}, {"item": "garlic", "qty": 1, "unit": "clove"}],
+   "steps": ["Cook the rice and spread it on a plate to cool (day-old rice works best).", "Scramble the eggs in a hot oiled pan, then set them aside.", "Fry the minced garlic for 30 seconds.", "Add the rice and stir-fry on high heat for 3 minutes.", "Add the spinach and soy sauce, stir until the spinach wilts.", "Mix the eggs back in and serve hot."]},
+
+  {"name": "Chicken Rice Bowl", "emoji": "🍗", "calories": 560, "protein_g": 42, "time_min": 25, "tags": ["high-protein"], "allergens": [],
+   "photo_queries": ["chicken teriyaki", "teriyaki chicken casserole", "chicken"],
+   "ingredients": [{"item": "chicken breast", "qty": 150, "unit": "g"}, {"item": "rice", "qty": 80, "unit": "g"}, {"item": "broccoli", "qty": 100, "unit": "g"}, {"item": "garlic", "qty": 1, "unit": "clove"}],
+   "steps": ["Cook the rice according to the package.", "Slice the chicken into strips and season with salt and pepper.", "Pan-fry the chicken with the garlic for 7-8 minutes until cooked through.", "Steam or boil the broccoli for 4-5 minutes.", "Serve the chicken and broccoli on top of the rice."]},
+
+  {"name": "Grilled Chicken Salad", "emoji": "🥗", "calories": 350, "protein_g": 38, "time_min": 20, "tags": ["low-carb", "high-protein"], "allergens": [],
+   "photo_queries": ["chicken salad", "chicken caesar", "salad"],
+   "ingredients": [{"item": "chicken breast", "qty": 150, "unit": "g"}, {"item": "spinach", "qty": 80, "unit": "g"}, {"item": "tomato", "qty": 1, "unit": "pcs"}, {"item": "cucumber", "qty": 0.5, "unit": "pcs"}, {"item": "lemon", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Season the chicken with salt, pepper and a squeeze of lemon.", "Grill or pan-fry it for about 6 minutes per side.", "Let it rest 3 minutes, then slice.", "Chop the tomato and cucumber.", "Toss the spinach, tomato and cucumber with lemon juice and a little oil.", "Top with the sliced chicken."]},
+
+  {"name": "Lentil Soup", "emoji": "🥣", "calories": 380, "protein_g": 20, "time_min": 35, "tags": ["vegan", "vegetarian", "high-fiber"], "allergens": [],
+   "photo_queries": ["lentil soup", "dal", "red lentil soup"],
+   "ingredients": [{"item": "lentils", "qty": 80, "unit": "g"}, {"item": "carrot", "qty": 1, "unit": "pcs"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}, {"item": "tomato", "qty": 1, "unit": "pcs"}, {"item": "garlic", "qty": 1, "unit": "clove"}],
+   "steps": ["Dice the onion, carrot and tomato; mince the garlic.", "Soften the onion, garlic and carrot in a pot with a little oil for 5 minutes.", "Add the rinsed lentils, the tomato and 600 ml of water.", "Bring to a boil, then simmer for 25 minutes until the lentils are soft.", "Season with salt, pepper and cumin; blend half of it for a creamier soup."]},
+
+  {"name": "Salmon with Rice and Spinach", "emoji": "🐟", "calories": 620, "protein_g": 38, "time_min": 25, "tags": ["high-protein", "omega-3"], "allergens": ["fish"],
+   "photo_queries": ["salmon", "baked salmon", "honey teriyaki salmon"],
+   "ingredients": [{"item": "salmon", "qty": 150, "unit": "g"}, {"item": "rice", "qty": 80, "unit": "g"}, {"item": "spinach", "qty": 80, "unit": "g"}, {"item": "lemon", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Preheat the oven to 200°C and cook the rice.", "Place the salmon on a baking tray, season and add lemon slices.", "Bake for 12 minutes.", "Wilt the spinach in a pan with a little oil and garlic if you have it.", "Serve the salmon on rice with the spinach and a squeeze of lemon."]},
+
+  {"name": "Tuna Pasta", "emoji": "🍝", "calories": 590, "protein_g": 36, "time_min": 15, "tags": ["high-protein", "quick"], "allergens": ["fish", "gluten"],
+   "photo_queries": ["tuna pasta", "spaghetti", "pasta"],
+   "ingredients": [{"item": "pasta", "qty": 100, "unit": "g"}, {"item": "canned tuna", "qty": 1, "unit": "can"}, {"item": "tomato", "qty": 2, "unit": "pcs"}, {"item": "garlic", "qty": 1, "unit": "clove"}],
+   "steps": ["Boil the pasta in salted water for about 10 minutes.", "Meanwhile fry the garlic in a pan for 30 seconds.", "Add the chopped tomatoes and cook 5 minutes into a quick sauce.", "Stir in the drained tuna and heat through.", "Mix with the drained pasta and serve."]},
+
+  {"name": "Chickpea Curry with Rice", "emoji": "🍛", "calories": 540, "protein_g": 17, "time_min": 30, "tags": ["vegan", "vegetarian"], "allergens": [],
+   "photo_queries": ["chickpea curry", "chana masala", "vegetable curry", "curry"],
+   "ingredients": [{"item": "chickpeas", "qty": 150, "unit": "g"}, {"item": "rice", "qty": 70, "unit": "g"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}, {"item": "tomato", "qty": 1, "unit": "pcs"}, {"item": "spinach", "qty": 50, "unit": "g"}, {"item": "curry powder", "qty": 5, "unit": "g"}],
+   "steps": ["Cook the rice.", "Soften the chopped onion in a pan for 4 minutes.", "Add the curry powder and stir for 1 minute.", "Add the chopped tomato, the chickpeas and 100 ml water; simmer 15 minutes.", "Stir in the spinach until wilted.", "Serve the curry over the rice."]},
+
+  {"name": "Shakshuka", "emoji": "🍅", "calories": 340, "protein_g": 18, "time_min": 25, "tags": ["vegetarian", "low-carb"], "allergens": ["eggs"],
+   "photo_queries": ["shakshuka"],
+   "ingredients": [{"item": "eggs", "qty": 2, "unit": "pcs"}, {"item": "tomato", "qty": 3, "unit": "pcs"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}, {"item": "bell pepper", "qty": 1, "unit": "pcs"}, {"item": "garlic", "qty": 1, "unit": "clove"}],
+   "steps": ["Slice the onion and bell pepper; mince the garlic.", "Cook them in a pan with oil for 6 minutes until soft.", "Add the chopped tomatoes, paprika and cumin; simmer 10 minutes.", "Make two holes in the sauce and crack an egg into each.", "Cover and cook 5-7 minutes until the whites are set."]},
+
+  {"name": "Beef and Potato Stew", "emoji": "🥘", "calories": 690, "protein_g": 40, "time_min": 60, "tags": ["high-protein", "comfort", "high-calorie"], "allergens": [],
+   "photo_queries": ["beef stew", "irish stew", "beef"],
+   "ingredients": [{"item": "beef", "qty": 150, "unit": "g"}, {"item": "potato", "qty": 2, "unit": "pcs"}, {"item": "carrot", "qty": 1, "unit": "pcs"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Cut the beef into cubes and brown them in a hot pot.", "Add the chopped onion and cook 3 minutes.", "Add the diced potatoes and carrot.", "Cover with water or stock and season.", "Simmer with the lid on for 45 minutes until the beef is tender."]},
+
+  {"name": "Peanut Butter Banana Oats", "emoji": "🥜", "calories": 520, "protein_g": 18, "time_min": 10, "tags": ["vegetarian", "high-calorie", "quick"], "allergens": ["peanuts", "dairy", "gluten"],
+   "photo_queries": ["porridge", "oats", "banana pancakes"],
+   "ingredients": [{"item": "oats", "qty": 70, "unit": "g"}, {"item": "milk", "qty": 250, "unit": "ml"}, {"item": "banana", "qty": 1, "unit": "pcs"}, {"item": "peanut butter", "qty": 25, "unit": "g"}],
+   "steps": ["Bring the milk to a simmer in a small pot.", "Add the oats and cook for 5 minutes, stirring.", "Slice the banana.", "Top the oats with banana and a spoon of peanut butter."]},
+
+  {"name": "Greek Yogurt Bowl", "emoji": "🥛", "calories": 300, "protein_g": 24, "time_min": 5, "tags": ["vegetarian", "quick", "high-protein"], "allergens": ["dairy"],
+   "photo_queries": ["yogurt", "fruit salad"],
+   "ingredients": [{"item": "greek yogurt", "qty": 200, "unit": "g"}, {"item": "banana", "qty": 1, "unit": "pcs"}, {"item": "oats", "qty": 20, "unit": "g"}],
+   "steps": ["Spoon the yogurt into a bowl.", "Top with the sliced banana.", "Sprinkle the oats on top (toast them first for extra crunch)."]},
+
+  {"name": "Vegetable Stir-Fry with Tofu", "emoji": "🥦", "calories": 410, "protein_g": 24, "time_min": 20, "tags": ["vegan", "vegetarian", "quick"], "allergens": ["soy"],
+   "photo_queries": ["tofu", "stir fry", "vegetable stir fry"],
+   "ingredients": [{"item": "tofu", "qty": 150, "unit": "g"}, {"item": "broccoli", "qty": 100, "unit": "g"}, {"item": "bell pepper", "qty": 1, "unit": "pcs"}, {"item": "carrot", "qty": 1, "unit": "pcs"}, {"item": "soy sauce", "qty": 15, "unit": "ml"}],
+   "steps": ["Press the tofu dry and cut it into cubes.", "Fry the tofu in a hot pan until golden on all sides (about 6 minutes).", "Add the sliced pepper, carrot and broccoli.", "Stir-fry on high heat for 5 minutes.", "Add the soy sauce, toss and serve."]},
+
+  {"name": "Baked Potato with Tuna", "emoji": "🥔", "calories": 450, "protein_g": 32, "time_min": 15, "tags": ["high-protein"], "allergens": ["fish", "dairy"],
+   "photo_queries": ["jacket potato", "baked potato", "potato"],
+   "ingredients": [{"item": "potato", "qty": 1, "unit": "pcs"}, {"item": "canned tuna", "qty": 1, "unit": "can"}, {"item": "greek yogurt", "qty": 50, "unit": "g"}, {"item": "cucumber", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Prick the potato with a fork and microwave for 8 minutes (or bake 50 min at 200°C).", "Mix the tuna with the yogurt and diced cucumber.", "Season with salt and pepper.", "Cut the potato open and fill it with the tuna mix."]},
+
+  {"name": "Creamy Chicken Pasta", "emoji": "🧀", "calories": 780, "protein_g": 48, "time_min": 25, "tags": ["high-protein", "high-calorie"], "allergens": ["gluten", "dairy"],
+   "photo_queries": ["chicken alfredo", "creamy chicken pasta", "chicken pasta"],
+   "ingredients": [{"item": "pasta", "qty": 120, "unit": "g"}, {"item": "chicken breast", "qty": 150, "unit": "g"}, {"item": "cream", "qty": 100, "unit": "ml"}, {"item": "spinach", "qty": 50, "unit": "g"}, {"item": "cheese", "qty": 30, "unit": "g"}],
+   "steps": ["Boil the pasta.", "Cut the chicken into pieces and pan-fry for 7 minutes.", "Pour in the cream and add the spinach and cheese.", "Simmer for 3 minutes until the sauce thickens.", "Mix in the drained pasta and serve."]},
+
+  {"name": "Rice and Bean Burrito Bowl", "emoji": "🌯", "calories": 620, "protein_g": 22, "time_min": 20, "tags": ["vegetarian", "high-fiber"], "allergens": ["dairy"],
+   "photo_queries": ["burrito", "mexican", "beans"],
+   "ingredients": [{"item": "rice", "qty": 80, "unit": "g"}, {"item": "black beans", "qty": 150, "unit": "g"}, {"item": "tomato", "qty": 1, "unit": "pcs"}, {"item": "cheese", "qty": 30, "unit": "g"}, {"item": "bell pepper", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Cook the rice.", "Warm the beans with the diced pepper and a pinch of cumin for 5 minutes.", "Dice the tomato.", "Put rice in a bowl, add beans, tomato and grated cheese on top."]},
+
+  {"name": "Spinach and Egg Rice Bowl", "emoji": "🥚", "calories": 420, "protein_g": 19, "time_min": 20, "tags": ["vegetarian"], "allergens": ["eggs", "soy"],
+   "photo_queries": ["bibimbap", "rice bowl", "egg"],
+   "ingredients": [{"item": "rice", "qty": 70, "unit": "g"}, {"item": "eggs", "qty": 2, "unit": "pcs"}, {"item": "spinach", "qty": 80, "unit": "g"}, {"item": "garlic", "qty": 1, "unit": "clove"}, {"item": "soy sauce", "qty": 10, "unit": "ml"}],
+   "steps": ["Cook the rice.", "Sauté the spinach with garlic for 2 minutes and season with soy sauce.", "Fry the eggs sunny side up.", "Serve the rice topped with the spinach and the fried eggs."]},
+
+  {"name": "Spinach Rice Pilaf", "emoji": "🌿", "calories": 360, "protein_g": 8, "time_min": 25, "tags": ["vegan", "vegetarian"], "allergens": [],
+   "photo_queries": ["pilaf", "spinach rice", "rice"],
+   "ingredients": [{"item": "rice", "qty": 80, "unit": "g"}, {"item": "spinach", "qty": 100, "unit": "g"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}, {"item": "garlic", "qty": 1, "unit": "clove"}, {"item": "lemon", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Soften the chopped onion and garlic in a pot for 4 minutes.", "Add the rinsed rice and stir for 1 minute.", "Add 200 ml water, cover and simmer 15 minutes.", "Stir in the chopped spinach, cover 3 more minutes.", "Finish with lemon juice, salt and pepper."]},
+
+  {"name": "Lentil and Spinach Stew with Egg", "emoji": "🍲", "calories": 450, "protein_g": 28, "time_min": 35, "tags": ["vegetarian", "high-protein", "high-fiber"], "allergens": ["eggs"],
+   "photo_queries": ["lentil", "lentil stew", "stew"],
+   "ingredients": [{"item": "lentils", "qty": 70, "unit": "g"}, {"item": "spinach", "qty": 80, "unit": "g"}, {"item": "eggs", "qty": 1, "unit": "pcs"}, {"item": "tomato", "qty": 1, "unit": "pcs"}, {"item": "onion", "qty": 0.5, "unit": "pcs"}],
+   "steps": ["Soften the onion in a pot, add the chopped tomato.", "Add the lentils and 400 ml water; simmer 25 minutes.", "Meanwhile boil the egg for 8 minutes, peel and halve it.", "Stir the spinach into the stew until wilted.", "Serve topped with the halved egg."]},
+
+  {"name": "Turkey Wrap", "emoji": "🌮", "calories": 430, "protein_g": 33, "time_min": 10, "tags": ["high-protein", "quick"], "allergens": ["gluten", "dairy"],
+   "photo_queries": ["wrap", "turkey", "chicken wrap"],
+   "ingredients": [{"item": "tortilla", "qty": 1, "unit": "pcs"}, {"item": "turkey", "qty": 100, "unit": "g"}, {"item": "spinach", "qty": 30, "unit": "g"}, {"item": "tomato", "qty": 1, "unit": "pcs"}, {"item": "greek yogurt", "qty": 30, "unit": "g"}],
+   "steps": ["Warm the tortilla in a dry pan for 30 seconds.", "Spread the yogurt on it.", "Add spinach, sliced tomato and turkey.", "Roll tightly and cut in half."]}
+]

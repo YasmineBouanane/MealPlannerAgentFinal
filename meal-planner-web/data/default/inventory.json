@@ -1,0 +1,10 @@
+{
+  "rice": {"qty": 500, "unit": "g"},
+  "eggs": {"qty": 6, "unit": "pcs"},
+  "spinach": {"qty": 200, "unit": "g"},
+  "onion": {"qty": 3, "unit": "pcs"},
+  "garlic": {"qty": 6, "unit": "clove"},
+  "tomato": {"qty": 4, "unit": "pcs"},
+  "lentils": {"qty": 250, "unit": "g"},
+  "soy sauce": {"qty": 150, "unit": "ml"}
+}

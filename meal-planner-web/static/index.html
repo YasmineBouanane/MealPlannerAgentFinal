@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChefBot · Meal Planner Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🍳</span> ChefBot <small>local meal-planning agent</small></div>
+    <div class="top-actions">
+      <span id="modelStatus" class="pill">checking model…</span>
+      <button class="btn ghost" id="newChatBtn" title="New conversation (memory is kept)">＋ New chat</button>
+      <button class="btn" id="profileBtn">🧠 My profile</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- CHAT -->
+    <section class="chat">
+      <div id="messages" class="messages">
+        <div class="msg bot">
+          <div class="bubble">Hi! Tell me your goal and what you have at home, and I'll suggest meals. I remember your profile between sessions 🧠</div>
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button>I want to lose weight. We have rice, eggs and spinach. Plan 3 dinners.</button>
+        <button>I'm allergic to eggs. What can I cook tonight?</button>
+        <button>I want to gain muscle, suggest 3 high-protein meals</button>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="input" autocomplete="off" placeholder="e.g. Plan 3 dinners with rice and spinach…">
+        <button class="btn primary" id="sendBtn">Send</button>
+      </form>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content" id="content">
+      <div class="empty" id="emptyState">
+        <div class="empty-emoji">🥗🍛🍳</div>
+        <h2>Your meal ideas will appear here</h2>
+        <p>Ask ChefBot for meals. You'll get cards with pictures: click a card to select it, or open <b>Steps</b> to see how to cook it.</p>
+      </div>
+
+      <div id="optionsView" class="hidden">
+        <div class="view-head">
+          <div>
+            <h2 id="optionsTitle">Pick your meals</h2>
+            <p class="muted" id="optionsSub"></p>
+          </div>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div class="select-bar">
+          <span id="selCount">0 / 3 selected</span>
+          <div class="sel-thumbs" id="selThumbs"></div>
+          <button class="btn primary" id="planBtn" disabled>Show my plan →</button>
+        </div>
+      </div>
+
+      <div id="planView" class="hidden">
+        <div class="view-head">
+          <button class="btn ghost" id="backBtn">← Back to options</button>
+          <h2>Your meal plan</h2>
+          <button class="btn ghost" onclick="window.print()">🖨 Print</button>
+        </div>
+        <div id="planSummary" class="summary"></div>
+        <div id="planMeals"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RECIPE MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" id="closeModal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE DRAWER -->
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>🧠 What ChefBot remembers</h2>
+      <button class="close" id="closeDrawer">✕</button>
+    </div>
+    <p class="muted small">ChefBot updates this automatically when you tell it something (e.g. "I'm vegetarian now"). You can also edit it here.</p>
+    <form id="profileForm" class="profile-form">
+      <label>Name <input name="name"></label>
+      <label>Goal
+        <select name="goal">
+          <option value="">—</option><option>lose weight</option><option>gain weight</option><option>maintain</option>
+        </select>
+      </label>
+      <label>Daily calorie target <input name="daily_calorie_target" type="number" min="1000" max="5000"></label>
+      <label>Diet
+        <select name="diet">
+          <option value="">none</option><option>vegetarian</option><option>vegan</option><option>low-carb</option><option>high-protein</option>
+        </select>
+      </label>
+      <label>Allergies <input name="allergies" placeholder="comma separated"></label>
+      <label>Dislikes <input name="dislikes" placeholder="comma separated"></label>
+      <label>Likes <input name="likes" placeholder="comma separated"></label>
+      <button class="btn primary">Save profile</button>
+      <span class="muted small" id="updatedAt"></span>
+    </form>
+    <h3>Recent requests</h3>
+    <ul id="histRequests" class="hist"></ul>
+    <h3>Meals you chose</h3>
+    <ul id="histChosen" class="hist"></ul>
+    <h3>Kitchen inventory</h3>
+    <div id="inventory" class="chips"></div>
+    <hr>
+    <button class="btn danger" id="resetAll">Reset all memory (fresh demo)</button>
+  </aside>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
