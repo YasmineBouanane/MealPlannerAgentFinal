@@ -10,6 +10,12 @@
   <header class="topbar">
     <div class="brand"><span class="logo">🍳</span> ChefBot <small>local meal-planning agent</small></div>
     <div class="top-actions">
+      <form id="userForm" class="user-switch" title="Each person has their own profile, history and inventory">
+        <span class="user-icon">👤</span>
+        <input id="userInput" list="userList" placeholder="Your name" autocomplete="off">
+        <datalist id="userList"></datalist>
+        <button class="btn" id="userBtn">Switch</button>
+      </form>
       <span id="modelStatus" class="pill">checking model…</span>
       <button class="btn ghost" id="newChatBtn" title="New conversation (memory is kept)">＋ New chat</button>
       <button class="btn" id="profileBtn">🧠 My profile</button>

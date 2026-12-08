@@ -82,6 +82,57 @@ def reset():
     return jsonify({"ok": True})
 
 
+# ---------- B5: "Cooked" button -> subtract ingredients from the inventory ----------
+@app.post("/api/cooked")
+def cooked():
+    meal = (request.json or {}).get("meal", "")
+    use = getattr(tools, "use_ingredients", None)  # written by Person A (task A6)
+    if use is None:
+        return jsonify({"ok": False, "error": "use_ingredients() is not in tools.py yet (task A6)."}), 501
+    try:
+        result = use(meal)
+        data = json.loads(result) if isinstance(result, str) else (result or {})
+    except Exception as e:
+        return jsonify({"ok": False, "error": f"{type(e).__name__}: {e}"}), 500
+    if data.get("error"):
+        return jsonify({"ok": False, "error": data["error"]}), 400
+    return jsonify({"ok": True, **data, "inventory": tools.inventory()})
+
+
+# ---------- B6: user switcher ----------
+current_user = {"name": None}
+
+
+def list_users():
+    if hasattr(memory, "list_users"):  # if Person A adds it
+        return memory.list_users()
+    users_dir = memory.DATA / "users"
+    return sorted(p.name for p in users_dir.iterdir() if p.is_dir()) if users_dir.exists() else []
+
+
+def user_info():
+    name = memory.current_user() if hasattr(memory, "current_user") else current_user["name"]
+    return {"current": name, "users": list_users(), "available": hasattr(memory, "set_user")}
+
+
+@app.route("/api/user", methods=["GET", "POST"])
+def user():
+    if request.method == "POST":
+        name = str((request.json or {}).get("name", "")).strip()
+        if not name:
+            return jsonify({**user_info(), "error": "Type a name first."}), 400
+        if not hasattr(memory, "set_user"):  # written by Person A (task A8)
+            return jsonify({**user_info(), "error": "set_user() is not in memory.py yet (task A8)."}), 501
+        with lock:
+            try:
+                memory.set_user(name)
+            except Exception as e:
+                return jsonify({**user_info(), "error": f"{type(e).__name__}: {e}"}), 500
+            current_user["name"] = name
+            agent.reset()  # new person -> new conversation; their long-term memory is loaded from their folder
+    return jsonify({**user_info(), "profile": memory.get_profile()})
+
+
 @app.get("/api/status")
 def status():
     try:

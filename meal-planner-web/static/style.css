@@ -41,6 +41,17 @@ h3 { font-size: 15px; margin: 22px 0 8px; }
 .pill.ok { background: var(--green-soft); color: var(--green); }
 .pill.bad { background: #fde8e7; color: #b3261e; }
 
+/* user switcher (B6) */
+.user-switch { display: flex; align-items: center; gap: 6px; background: #f4efe9; border-radius: 999px; padding: 3px 3px 3px 12px; }
+.user-switch input { border: none; background: transparent; outline: none; width: 120px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.user-switch .btn { padding: 6px 12px; font-size: 13px; }
+.user-icon { font-size: 15px; }
+
+/* cooked button (B5) */
+.cooked-row { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+.btn.cooked { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.cooked:disabled { opacity: .75; cursor: default; }
+
 /* layout */
 .layout { flex: 1; display: grid; grid-template-columns: 380px 1fr; min-height: 0; }
 .chat { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--panel); min-height: 0; }

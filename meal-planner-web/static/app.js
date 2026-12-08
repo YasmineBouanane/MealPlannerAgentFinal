@@ -139,7 +139,7 @@ $("#grid").addEventListener("click", (e) => {
 });
 
 // ---------- recipe modal ----------
-function detailHTML(m, label = "") {
+function detailHTML(m, label = "", withCooked = false) {
   return `
     <div class="detail-body">
       ${label ? `<div class="day-label">${label}</div>` : ""}
@@ -162,6 +162,8 @@ function detailHTML(m, label = "") {
           <ol class="steps">${m.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         </div>
       </div>
+      ${withCooked ? `<div class="cooked-row"><button class="btn primary" data-cooked="${esc(m.name)}">🍳 Cooked ✓</button>
+        <span class="muted small">removes the ingredients from your kitchen inventory</span></div>` : ""}
     </div>`;
 }
 
@@ -205,12 +207,33 @@ $("#planBtn").addEventListener("click", async () => {
         : `<b style="font-size:16px;color:var(--green)">You have everything ✓</b>`}
     </div>`;
   $("#planMeals").innerHTML = plan.meals
-    .map((m, i) => `<div class="plan-meal">${photo(m)}${detailHTML(m, `Meal ${i + 1}`)}</div>`)
+    .map((m, i) => `<div class="plan-meal">${photo(m)}${detailHTML(m, `Meal ${i + 1}`, true)}</div>`)
     .join("");
   show("planView");
   toast("🧠 Saved your choice to memory");
 });
 $("#backBtn").addEventListener("click", () => show("optionsView"));
+
+// B5: "Cooked" -> subtract the recipe's ingredients from the inventory
+$("#planMeals").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-cooked]");
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = "Updating…";
+  try {
+    const res = await api("/api/cooked", { meal: btn.dataset.cooked });
+    if (!res.ok) throw new Error(res.error || "failed");
+    btn.textContent = "✓ Cooked";
+    btn.classList.remove("primary");
+    btn.classList.add("cooked");
+    toast(`🧺 Inventory updated after cooking ${btn.dataset.cooked}`);
+    if (!$("#drawer").classList.contains("hidden")) loadProfile();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "🍳 Cooked ✓";
+    toast(`⚠️ ${err.message}`);
+  }
+});
 
 // ---------- profile drawer ----------
 async function loadProfile() {
@@ -246,6 +269,30 @@ $("#resetAll").onclick = async () => {
   loadProfile();
   toast("Memory reset");
 };
+
+// ---------- B6: user switcher ----------
+function renderUsers(info) {
+  $("#userList").innerHTML = (info.users || []).map((u) => `<option value="${esc(u)}">`).join("");
+  if (info.current) $("#userInput").value = info.current;
+}
+api("/api/user").then(renderUsers);
+$("#userForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("#userInput").value.trim();
+  if (!name) return toast("Type your name first");
+  const res = await api("/api/user", { name });
+  renderUsers(res);
+  if (res.error) return toast(`⚠️ ${res.error}`);
+  // new person: fresh chat, their own memory is loaded on the server
+  $("#messages").innerHTML = "";
+  const p = res.profile || {};
+  const known = [p.goal && `goal: ${p.goal}`, p.allergies?.length && `allergies: ${p.allergies.join(", ")}`, p.diet && `diet: ${p.diet}`].filter(Boolean);
+  addMsg("bot", known.length ? `Welcome back ${name}! I remember your ${known.join(" · ")} 🧠` : `Hi ${name}! Tell me your goal and what you have at home.`);
+  $("#suggestions").classList.remove("hidden");
+  show("emptyState");
+  if (!$("#drawer").classList.contains("hidden")) loadProfile();
+  toast(`👤 Switched to ${name}`);
+});
 
 // ---------- model status ----------
 api("/api/status").then((s) => {

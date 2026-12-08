@@ -2,6 +2,9 @@
 
 Run once (needs internet):   python download_images.py
 Run again with --force to re-download everything.
+Fix one wrong photo with another search word:
+    python download_images.py --one "Lentil Soup" "red lentil soup"
+Check all photos at once:    python check_images.py
 Want a better photo? Just drop your own file in static/images/<recipe-slug>.jpg
 (the slug is printed below for each recipe).
 """
@@ -43,9 +46,41 @@ def find_photo(recipe):
     return None, None
 
 
+SOURCES = IMAGES / "sources.json"  # which TheMealDB dish each photo came from (used by check_images.py)
+
+
+def save_source(recipe_name, matched):
+    data = json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.exists() else {}
+    data[recipe_name] = matched
+    SOURCES.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def download_one(recipe_name, query):
+    """Re-download the photo of one recipe using a search word you choose."""
+    recipes = json.loads((ROOT / "data" / "recipes.json").read_text(encoding="utf-8"))
+    r = next((x for x in recipes if x["name"].lower() == recipe_name.lower()), None)
+    if not r:
+        print(f"Recipe '{recipe_name}' not found. Names: {[x['name'] for x in recipes]}")
+        return
+    url, matched = find_photo({**r, "photo_queries": [query]})
+    if not url:
+        print(f"No TheMealDB dish found for '{query}'. Try another word, or put your own photo in "
+              f"static/images/{slug(r['name'])}.jpg")
+        return
+    urllib.request.urlretrieve(url, IMAGES / f"{slug(r['name'])}.jpg")
+    save_source(r["name"], matched)
+    print(f"✓ {r['name']} <- '{matched}'")
+
+
 def main():
     force = "--force" in sys.argv
     IMAGES.mkdir(parents=True, exist_ok=True)
+    if "--one" in sys.argv:
+        i = sys.argv.index("--one")
+        if len(sys.argv) < i + 3:
+            print('Usage: python download_images.py --one "Recipe Name" "search word"')
+            return
+        return download_one(sys.argv[i + 1], sys.argv[i + 2])
     recipes = json.loads((ROOT / "data" / "recipes.json").read_text(encoding="utf-8"))
     for r in recipes:
         target = IMAGES / f"{slug(r['name'])}.jpg"
@@ -58,10 +93,11 @@ def main():
             continue
         try:
             urllib.request.urlretrieve(url, target)
+            save_source(r["name"], matched)
             print(f"✓ {r['name']:<35} <- '{matched}'")
         except Exception as e:
             print(f"✗ {r['name']:<35} download failed ({e})")
-    print("\nDone. Photos that don't match well can be replaced by your own .jpg with the same name.")
+    print("\nDone. Now run:  python check_images.py   to check every photo matches its dish.")
 
 
 if __name__ == "__main__":

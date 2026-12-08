@@ -1,0 +1,18 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Live memory files (personal, change at every run). The clean copies in data/default/ ARE committed.
+meal-planner-web/data/profile.json
+meal-planner-web/data/history.json
+meal-planner-web/data/inventory.json
+meal-planner-web/data/users/
+
+# Generated files
+meal-planner-web/model_comparison.csv
+meal-planner-web/model_comparison_summary.csv
+meal-planner-web/image_check.html
+
+# NOTE: static/images/ is NOT ignored on purpose -> commit the photos so the demo works offline.

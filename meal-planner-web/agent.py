@@ -10,8 +10,8 @@ import tools
 
 DEFAULT_MODEL = "qwen2.5:3b"
 MAX_TOOL_ROUNDS = 6
-MAX_HISTORY = 10  # short-term memory (messages)
-OPTIONS = {"temperature": 0.2, "num_ctx": 4096, "num_predict": 300}
+MAX_HISTORY = 16  # short-term memory (messages)
+OPTIONS = {"temperature": 0.2, "num_ctx": 8192, "num_predict": 300}
 
 SYSTEM_PROMPT = """You are ChefBot, a meal-planning assistant inside a web app.
 
@@ -106,8 +106,15 @@ def _safe_json(text):
 
 
 def _short(text):
-    """Small models sometimes list the recipes anyway; keep only the first 2 sentences (cards show the rest)."""
-    text = text.strip().split("\n")[0]
-    text = re.split(r"\s\d+[.)]\s|:\s*$", text)[0].strip()
+    """Small models sometimes list the recipes anyway; keep only the first 2 sentences (cards show the rest).
+    Also removes a trailing colon ("Here are some options:") because the list itself is shown as cards."""
+    text = (text or "").strip().split("\n")[0]
+    text = re.split(r"\s\d+[.)]\s", text)[0]
     parts = re.split(r"(?<=[.!?])\s+", text)
-    return " ".join(parts[:2])
+    out = " ".join(parts[:2]).strip()
+    if ":" in out:  # "Here are options: Omelette, Soup" -> "Here are options"
+        out = out.split(":")[0]
+    out = out.rstrip(" :;,-\u2013\u2014")
+    if out and out[-1] not in ".!?":
+        out += "."
+    return out if len(out) > 1 else ""
