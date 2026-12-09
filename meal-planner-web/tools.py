@@ -4,27 +4,21 @@ import re
 from pathlib import Path
 
 import memory
+import normalize as nz
 
 DATA = Path(__file__).parent / "data"
 IMAGES = Path(__file__).parent / "static" / "images"
 PANTRY_STAPLES = {"salt", "pepper", "oil", "olive oil", "water"}
-ALIASES = {"egg": "eggs", "tomatoes": "tomato", "potatoes": "potato", "onions": "onion", "carrots": "carrot",
-           "bananas": "banana", "lemons": "lemon", "chicken": "chicken breast", "tuna": "canned tuna",
-           "beans": "black beans", "yoghurt": "greek yogurt", "yogurt": "greek yogurt", "lentil": "lentils",
-           "chickpea": "chickpeas", "peppers": "bell pepper", "pepper": "bell pepper", "noodles": "pasta"}
+SOME = "some"  # A4: quantity unknown ("we have rice") -> counts as enough
 
 
 # ---------- helpers ----------
 def _norm(name):
-    n = str(name).strip().lower()
-    return ALIASES.get(n, n)
+    return nz.item(name)
 
 
 def _split(text):
-    if text is None:
-        return []
-    items = text if isinstance(text, list) else re.split(r",|;| and ", str(text))
-    return [_norm(i) for i in items if str(i).strip() and str(i).strip().lower() not in ("none", "null", "nothing")]
+    return nz.items(text)
 
 
 def _num(v, default=None):
@@ -59,7 +53,29 @@ def find_recipe(name):
 
 
 def inventory():
-    return memory.load(memory.INVENTORY_FILE)
+    return memory.load(memory.INVENTORY_FILE) if memory.INVENTORY_FILE.exists() else {}
+
+
+def _is_num(q):
+    return isinstance(q, (int, float)) and not isinstance(q, bool)
+
+
+def _blocked_words(extra_allergies=""):
+    """A1: profile allergies + extra allergies as allergen tags (lactose -> dairy), plus dislikes."""
+    p = memory.get_profile()
+    return set(nz.allergens(p.get("allergies", [])) + nz.allergens(extra_allergies) + nz.items(p.get("dislikes", [])))
+
+
+def remember_ingredients(text):
+    """A5: ingredients the user mentions are added to the kitchen inventory (amount unknown)."""
+    inv, added = inventory(), []
+    for name in nz.items(text):
+        if name and name not in inv and name not in PANTRY_STAPLES:
+            inv[name] = {"qty": SOME, "unit": ""}
+            added.append(name)
+    if added:
+        memory.save(memory.INVENTORY_FILE, inv)
+    return added
 
 
 def image_url(r):
@@ -70,11 +86,8 @@ def image_url(r):
 
 
 def blocked_by_profile(r):
-    """Safety net: True if the recipe contains an allergen or disliked food from memory."""
-    p = memory.get_profile()
-    blocked = set(_split(p.get("allergies", []))) | set(_split(p.get("dislikes", [])))
-    items = {_norm(i["item"]) for i in r["ingredients"]}
-    return bool(blocked & (set(r["allergens"]) | items))
+    """Safety net: True if the recipe contains an allergen (synonyms included) or disliked food from memory."""
+    return r is None or nz.recipe_conflicts(r, _blocked_words())
 
 
 def card(r, have=None):
@@ -99,31 +112,41 @@ def check_inventory(ingredient="all"):
     return _out({key: inv.get(key, "not in kitchen")})
 
 
-def update_inventory(ingredient, quantity, unit="pcs", action="add"):
-    inv, key, qty = inventory(), _norm(ingredient), _num(quantity)
-    if qty is None:
-        return _out({"error": f"quantity '{quantity}' is not a number"})
-    if str(action).lower() == "remove":
-        if key not in inv:
-            return _out({"error": f"{key} is not in the kitchen"})
-        inv[key]["qty"] = max(0, inv[key]["qty"] - qty)
-        if inv[key]["qty"] == 0:
-            del inv[key]
-    else:
-        inv.setdefault(key, {"qty": 0, "unit": unit or "pcs"})
-        inv[key]["qty"] += qty
+def update_inventory(ingredient, quantity=None, unit="", action="add"):
+    """A4: quantity is optional. 'add rice' -> rice (amount unknown); 'remove rice' -> rice gone."""
+    inv, qty = inventory(), _num(quantity)
+    names = _split(ingredient)
+    if not names:
+        return _out({"error": "no ingredient given"})
+    for key in names:
+        if str(action).lower() == "remove":
+            if key not in inv:
+                continue
+            if qty is None or not _is_num(inv[key]["qty"]):
+                del inv[key]  # remove completely
+            else:
+                inv[key]["qty"] = round(inv[key]["qty"] - qty, 1)
+                if inv[key]["qty"] <= 0:
+                    del inv[key]
+        elif qty is None:
+            inv.setdefault(key, {"qty": SOME, "unit": ""})
+        elif key in inv and _is_num(inv[key]["qty"]):
+            inv[key]["qty"] = round(inv[key]["qty"] + qty, 1)
+        else:
+            inv[key] = {"qty": qty, "unit": unit or "pcs"}
     memory.save(memory.INVENTORY_FILE, inv)
     return _out({"ok": True, "inventory": inv})
 
 
 def find_recipes(ingredients="", goal="", max_calories=None, allergies="", diet="", limit=8):
     profile = memory.get_profile()
-    have = set(_split(ingredients)) | set(inventory().keys())
+    remember_ingredients(ingredients)  # A5
     mentioned = set(_split(ingredients))
-    blocked = set(_split(allergies)) | set(_split(profile.get("allergies", []))) | set(_split(profile.get("dislikes", [])))
-    diet = str(diet or profile.get("diet") or "").strip().lower()
+    have = mentioned | set(inventory().keys())
+    blocked = _blocked_words(allergies)  # A1
+    diet = nz.diet(diet or profile.get("diet") or "") or ""
     diet = "" if diet in ("none", "null", "any", "no") else diet
-    goal = str(goal or profile.get("goal") or "maintain").lower()
+    goal = nz.goal(goal or profile.get("goal") or "maintain") or "maintain"
     max_cal = _num(max_calories)
     if not max_cal and profile.get("daily_calorie_target"):
         max_cal = profile["daily_calorie_target"] * 0.4  # one meal ~ 40% of the day max
@@ -134,7 +157,7 @@ def find_recipes(ingredients="", goal="", max_calories=None, allergies="", diet=
     out = []
     for r in recipes():
         items = [_norm(i["item"]) for i in r["ingredients"] if _norm(i["item"]) not in PANTRY_STAPLES]
-        if blocked & (set(r["allergens"]) | set(items)):
+        if nz.recipe_conflicts(r, blocked):
             continue
         if diet and diet not in r["tags"]:
             continue
@@ -204,9 +227,47 @@ def build_shopping_list(recipes_list, servings=1):
                 continue
             needed.setdefault(key, {"qty": 0, "unit": ing["unit"]})
             needed[key]["qty"] += ing["qty"] * servings
-    to_buy = [{"item": k, "buy": round(v["qty"] - inv.get(k, {}).get("qty", 0), 1), "unit": v["unit"]}
-              for k, v in needed.items() if inv.get(k, {}).get("qty", 0) < v["qty"]]
+    to_buy = []
+    for k, v in needed.items():
+        have = inv.get(k, {}).get("qty", 0)
+        if not _is_num(have):  # "some" -> assume enough
+            continue
+        if have < v["qty"]:
+            to_buy.append({"item": k, "buy": round(v["qty"] - have, 1), "unit": v["unit"]})
     return _out({"shopping_list": to_buy, "unknown_recipes": unknown})
+
+
+def use_ingredients(recipe_names, servings=1):
+    """A6: the user cooked these recipes -> subtract their ingredients from the kitchen inventory."""
+    servings = _num(servings, 1) or 1
+    names = recipe_names if isinstance(recipe_names, list) else str(recipe_names).split(",")
+    inv, used, not_in_kitchen, finished, unknown = inventory(), [], [], [], []
+    for n in [str(x).strip() for x in names if str(x).strip()]:
+        r = find_recipe(n)
+        if not r:
+            unknown.append(n)
+            continue
+        for ing in r["ingredients"]:
+            key = _norm(ing["item"])
+            if key in PANTRY_STAPLES:
+                continue
+            if key not in inv:
+                not_in_kitchen.append(key)
+                continue
+            need = ing["qty"] * servings
+            if _is_num(inv[key]["qty"]):
+                inv[key]["qty"] = round(inv[key]["qty"] - need, 1)
+                used.append({"item": key, "qty": need, "unit": ing["unit"]})
+                if inv[key]["qty"] <= 0:
+                    del inv[key]
+                    finished.append(key)
+            else:  # amount unknown: we can't subtract, keep it
+                used.append({"item": key, "qty": need, "unit": ing["unit"]})
+    memory.save(memory.INVENTORY_FILE, inv)
+    if unknown and not used:
+        return _out({"error": f"recipe(s) not found: {', '.join(unknown)}"})
+    return _out({"ok": True, "used": used, "finished": finished, "not_in_kitchen": sorted(set(not_in_kitchen)),
+                 "unknown_recipes": unknown, "inventory": inv})
 
 
 def get_user_profile():
@@ -239,7 +300,7 @@ TOOLS = {
     "get_recipe": get_recipe, "calculate_calories": calculate_calories,
     "calculate_calorie_target": calculate_calorie_target, "build_shopping_list": build_shopping_list,
     "get_user_profile": get_user_profile, "update_user_profile": update_user_profile,
-    "show_meal_options": show_meal_options,
+    "show_meal_options": show_meal_options, "use_ingredients": use_ingredients,
 }
 
 TOOL_SCHEMAS = [
@@ -257,8 +318,11 @@ TOOL_SCHEMAS = [
              "action": {**S, "enum": ["set", "add", "remove"]}}, ["field", "value"]),
     _schema("get_user_profile", "Read the saved profile and the history of past requests and chosen meals.", {}, []),
     _schema("check_inventory", "See what is in the kitchen ('all' or one ingredient).", {"ingredient": S}, []),
-    _schema("update_inventory", "Add or remove an ingredient from the kitchen.",
-            {"ingredient": S, "quantity": N, "unit": S, "action": {**S, "enum": ["add", "remove"]}}, ["ingredient", "quantity"]),
+    _schema("update_inventory", "Add or remove ingredients in the kitchen. Quantity is optional.",
+            {"ingredient": {**S, "description": "one or more ingredients, comma-separated"}, "quantity": N, "unit": S,
+             "action": {**S, "enum": ["add", "remove"]}}, ["ingredient"]),
+    _schema("use_ingredients", "The user cooked a recipe: remove its ingredients from the kitchen inventory.",
+            {"recipe_names": {**S, "description": "comma-separated recipe names that were cooked"}}, ["recipe_names"]),
     _schema("get_recipe", "Ingredients and steps of one recipe.", {"name": S}, ["name"]),
     _schema("calculate_calories", "Total calories and protein for a list of recipes.",
             {"recipes_list": {**S, "description": "comma-separated recipe names"}, "servings": N}, ["recipes_list"]),
@@ -271,7 +335,7 @@ TOOL_SCHEMAS = [
 ]
 
 # small models sometimes use other argument names
-ARG_ALIASES = {"recipes": "recipes_list", "recipe_names": "recipes_list", "meals": "recipes_list",
+ARG_ALIASES = {"recipes": "recipes_list", "meals": "recipes_list",
                "number": "pick", "count": "pick", "recipe": "name"}
 
 
@@ -286,6 +350,10 @@ def run_tool(name, args):
             args = {}
     args = {ARG_ALIASES.get(k, k): (", ".join(map(str, v)) if isinstance(v, list) else v) for k, v in (args or {}).items()}
     allowed = func.__code__.co_varnames[: func.__code__.co_argcount]
+    if "recipe_names" in allowed:  # use_ingredients: accept the other names small models use
+        for k in ("recipes_list", "name", "recipe"):
+            if k in args and "recipe_names" not in args:
+                args["recipe_names"] = args.pop(k)
     try:
         return func(**{k: v for k, v in args.items() if k in allowed})
     except Exception as e:
