@@ -11,7 +11,7 @@ import tools
 DEFAULT_MODEL = "qwen2.5:3b"
 MAX_TOOL_ROUNDS = 6
 MAX_HISTORY = 16  # short-term memory (messages)
-OPTIONS = {"temperature": 0.2, "num_ctx": 8192, "num_predict": 300}
+OPTIONS = {"temperature": 0.2, "num_ctx": 4096, "num_predict": 300}
 
 SYSTEM_PROMPT = """You are ChefBot, a meal-planning assistant inside a web app.
 
@@ -81,6 +81,9 @@ class Agent:
                     memory_updated = True
                 self.history.append({"role": "tool", "content": result, "tool_name": name})
 
+            if meals:  # cards are ready, skip the extra slow LLM rounds
+                break
+
         # Fallback: the model found recipes but forgot to call show_meal_options
         if not meals and last_found:
             meals = [n for n in last_found if not tools.blocked_by_profile(tools.find_recipe(n))][:6]
@@ -89,7 +92,8 @@ class Agent:
             pick = int(m.group(1)) if m and 0 < int(m.group(1)) <= 6 else 3
         if meals:
             pick = min(pick, len(meals))
-            reply = _short(reply) or f"Here are some ideas - pick your {pick} favourites!"
+            reply = f"Here are {len(meals)} ideas - pick your {pick} favourites!"
+            self.history.append({"role": "assistant", "content": reply})
 
         memory.add_request(text)
         have = tools._split(mentioned)
