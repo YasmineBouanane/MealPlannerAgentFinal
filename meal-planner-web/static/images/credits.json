@@ -1,0 +1,68 @@
+{
+  "Minestrone Soup": {
+    "file": "minestrone-soup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Minestrone_soup_(2).jpg",
+    "author": "Robert Judge",
+    "license": "CC BY 2.0"
+  },
+  "Chicken Quesadilla": {
+    "file": "chicken-quesadilla.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_-_Massachusetts.jpg",
+    "author": "Daderot",
+    "license": "CC0"
+  },
+  "Baked Cod with Vegetables": {
+    "file": "baked-cod-with-vegetables.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ling_Cod_with_Baked_Potato_(15988408872).jpg",
+    "author": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
+    "license": "CC BY 2.0"
+  },
+  "Chickpea Salad": {
+    "file": "chickpea-salad.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_Chickpea_Salad_(3986173540).jpg",
+    "author": "Vegan Feast Catering",
+    "license": "CC BY 2.0"
+  },
+  "Peanut Noodles with Tofu": {
+    "file": "peanut-noodles-with-tofu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegan_Peanut_Cold_Noodles_with_Cucumbers_(6002018387).jpg",
+    "author": "tomatoes and friends",
+    "license": "CC BY 2.0"
+  },
+  "Chicken Caesar Salad": {
+    "file": "chicken-caesar-salad.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Caesar_salad_with_chicken,_homemade_-_Massachusetts.jpg",
+    "author": "Daderot",
+    "license": "CC0"
+  },
+  "Overnight Oats with Berries": {
+    "file": "overnight-oats-with-berries.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Muesli_with_Berries.jpg",
+    "author": "David Stewart",
+    "license": "CC BY 2.0"
+  },
+  "Avocado Toast with Egg": {
+    "file": "avocado-toast-with-egg.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg",
+    "author": "Luca Nebuloni from Milan, Italy",
+    "license": "CC BY 2.0"
+  },
+  "Lemon Garlic Chicken with Sweet Potato": {
+    "file": "lemon-garlic-chicken-with-sweet-potato.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_breast,_roast_broccoli,_and_celery_-_Massachusetts.jpg",
+    "author": "Daderot",
+    "license": "CC0"
+  },
+  "Quinoa Salad with Feta": {
+    "file": "quinoa-salad-with-feta.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg",
+    "author": "Geoff Peters from Vancouver, BC, Canada",
+    "license": "CC BY 2.0"
+  },
+  "Tofu Scramble": {
+    "file": "tofu-scramble.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tofu_Scramble_in_New_Orleans.jpg",
+    "author": "Bart Everson",
+    "license": "CC BY 2.0"
+  }
+}
