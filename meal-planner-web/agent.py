@@ -34,10 +34,18 @@ WHAT YOU KNOW ABOUT THE USER (long-term memory - always respect allergies and go
 class Agent:
     def __init__(self, model=DEFAULT_MODEL):
         self.model = model
-        self.history = []
+        self.reset()
 
     def reset(self):
-        self.history = []
+        self.history = []  # what the model sees
+        self.ui = []  # what the screen shows (saved so the chat can be reopened)
+        self.chat_id = memory.new_chat_id()
+
+    def load(self, chat):
+        """Reopen a saved chat: the model continues where it stopped."""
+        self.history = chat["messages"]
+        self.ui = chat["ui"]
+        self.chat_id = chat["id"]
 
     def _messages(self):
         recent = self.history[-MAX_HISTORY:]
@@ -97,9 +105,15 @@ class Agent:
 
         memory.add_request(text)
         have = tools._split(mentioned)
-        return {"reply": reply.strip(), "meals": [tools.card(tools.find_recipe(n), have) for n in meals],
-                "pick": pick, "trace": trace, "memory_updated": memory_updated,
-                "seconds": round(time.time() - start, 1)}
+        result = {"reply": reply.strip(), "meals": [tools.card(tools.find_recipe(n), have) for n in meals],
+                  "pick": pick, "trace": trace, "memory_updated": memory_updated,
+                  "seconds": round(time.time() - start, 1)}
+        # save this conversation so it can be reopened later
+        self.ui.append({"role": "user", "text": text})
+        self.ui.append({"role": "bot", "text": result["reply"], "meals": result["meals"], "pick": pick,
+                        "request": text, "trace": trace, "seconds": result["seconds"]})
+        memory.save_chat(self.chat_id, self.history, self.ui)
+        return result
 
 
 def _safe_json(text):

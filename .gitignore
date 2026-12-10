@@ -9,6 +9,7 @@ meal-planner-web/data/profile.json
 meal-planner-web/data/history.json
 meal-planner-web/data/inventory.json
 meal-planner-web/data/users/
+meal-planner-web/data/last_user.txt
 
 # Generated files
 meal-planner-web/model_comparison.csv

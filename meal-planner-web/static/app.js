@@ -61,6 +61,7 @@ async function send(text) {
       if (!$("#drawer").classList.contains("hidden")) loadProfile();
     }
     if (data.meals?.length) showOptions(data.meals, data.pick || 3, text);
+        loadChats();
   } catch (e) {
     typing.remove();
     addMsg("bot", "⚠️ The server did not answer. Is app.py still running?");
@@ -78,6 +79,7 @@ $("#newChatBtn").addEventListener("click", async () => {
   $("#messages").innerHTML = "";
   addMsg("bot", "New conversation started. I still remember your profile 🧠");
   show("emptyState");
+    loadChats();
 });
 
 // ---------- options grid ----------
@@ -270,29 +272,65 @@ $("#resetAll").onclick = async () => {
   toast("Memory reset");
 };
 
-// ---------- B6: user switcher ----------
-function renderUsers(info) {
-  $("#userList").innerHTML = (info.users || []).map((u) => `<option value="${esc(u)}">`).join("");
-  if (info.current) $("#userInput").value = info.current;
+// ---------- users: welcome screen + log out ----------
+async function checkUser() {
+  const info = await api("/api/user");
+  if (info.current) return startAs(info.current, info.profile);
+  $("#welcomeUsers").innerHTML = (info.users || [])
+    .map((u) => `<button class="btn" data-user="${esc(u)}">👤 ${esc(u)}</button>`).join("");
+  $("#welcome").classList.remove("hidden");
+  $("#welcomeName").focus();
 }
-api("/api/user").then(renderUsers);
-$("#userForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = $("#userInput").value.trim();
-  if (!name) return toast("Type your name first");
-  const res = await api("/api/user", { name });
-  renderUsers(res);
+async function login(name) {
+  if (!name.trim()) return toast("Type your name first");
+  const res = await api("/api/user", { name: name.trim() });
   if (res.error) return toast(`⚠️ ${res.error}`);
-  // new person: fresh chat, their own memory is loaded on the server
+  startAs(res.current || name.trim(), res.profile);
+}
+async function startAs(name, p = {}) {
+  await api("/api/reset", { scope: "chat" }); // always start with a fresh chat
+  $("#welcome").classList.add("hidden");
+  $("#whoami").textContent = `👤 ${name}`;
   $("#messages").innerHTML = "";
-  const p = res.profile || {};
   const known = [p.goal && `goal: ${p.goal}`, p.allergies?.length && `allergies: ${p.allergies.join(", ")}`, p.diet && `diet: ${p.diet}`].filter(Boolean);
   addMsg("bot", known.length ? `Welcome back ${name}! I remember your ${known.join(" · ")} 🧠` : `Hi ${name}! Tell me your goal and what you have at home.`);
   $("#suggestions").classList.remove("hidden");
   show("emptyState");
-  if (!$("#drawer").classList.contains("hidden")) loadProfile();
-  toast(`👤 Switched to ${name}`);
+  loadChats();
+}
+$("#welcomeUsers").addEventListener("click", (e) => { const b = e.target.closest("[data-user]"); if (b) login(b.dataset.user); });
+$("#welcomeForm").addEventListener("submit", (e) => { e.preventDefault(); login($("#welcomeName").value); });
+$("#logoutBtn").addEventListener("click", async () => {
+  await api("/api/logout", {});
+  $("#welcomeName").value = "";
+  $("#drawer").classList.add("hidden");
+  checkUser();
 });
+
+// ---------- saved chats (sidebar) ----------
+async function loadChats() {
+  const { chats, current } = await api("/api/chats");
+  $("#chatList").innerHTML = chats.length
+    ? chats.map((c) => `<button class="chat-item ${c.id === current ? "active" : ""}" data-chat="${c.id}">${esc(c.title)}<small>${esc(c.updated)}</small></button>`).join("")
+    : `<p class="muted small">No saved chats yet</p>`;
+}
+$("#chatList").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-chat]");
+  if (!b) return;
+  const chat = await api(`/api/chats/${b.dataset.chat}`);
+  if (chat.error) return toast("⚠️ Chat not found");
+  $("#messages").innerHTML = "";
+  $("#suggestions").classList.add("hidden");
+  let last = null;
+  for (const m of chat.ui) {
+    addMsg(m.role, m.text, m);
+    if (m.meals?.length) last = m;
+  }
+  if (last) showOptions(last.meals, last.pick || 3, last.request || ""); else show("emptyState");
+  loadChats();
+});
+
+checkUser();
 
 // ---------- model status ----------
 api("/api/status").then((s) => {

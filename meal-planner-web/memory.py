@@ -227,3 +227,44 @@ def summary():
     if inv:
         lines.append("Kitchen inventory: " + ", ".join(inv.keys()))
     return "\n".join(lines)
+
+
+
+
+# ---------- last user (remembered between restarts) ----------
+LAST_USER_FILE = DATA / "last_user.txt"
+
+
+def save_last_user(name):
+    LAST_USER_FILE.write_text(name or "", encoding="utf-8")
+
+
+def load_last_user():
+    return LAST_USER_FILE.read_text(encoding="utf-8").strip() if LAST_USER_FILE.exists() else ""
+
+
+# ---------- saved chats: data/users/<name>/chats/<id>.json ----------
+def new_chat_id():
+    return datetime.now().strftime("%Y%m%d-%H%M%S")
+
+
+def save_chat(chat_id, messages, ui):
+    """messages = what the model sees, ui = what the screen shows (bubbles + meal cards)."""
+    title = next((m["text"] for m in ui if m["role"] == "user"), "New chat")
+    save(USER_DIR / "chats" / f"{chat_id}.json",
+         {"id": chat_id, "title": title[:50], "updated": now(), "messages": messages, "ui": ui})
+
+
+def list_chats():
+    folder = USER_DIR / "chats"
+    if not folder.exists():
+        return []
+    chats = sorted((load(p) for p in folder.glob("*.json")), key=lambda c: c["id"], reverse=True)
+    return [{"id": c["id"], "title": c["title"], "updated": c["updated"]} for c in chats]
+
+
+def load_chat(chat_id):
+    if not re.fullmatch(r"\d{8}-\d{6}", str(chat_id)):  # only real chat ids, no weird paths
+        return None
+    path = USER_DIR / "chats" / f"{chat_id}.json"
+    return load(path) if path.exists() else None

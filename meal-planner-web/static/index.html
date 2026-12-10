@@ -10,19 +10,21 @@
   <header class="topbar">
     <div class="brand"><span class="logo">🍳</span> ChefBot <small>local meal-planning agent</small></div>
     <div class="top-actions">
-      <form id="userForm" class="user-switch" title="Each person has their own profile, history and inventory">
-        <span class="user-icon">👤</span>
-        <input id="userInput" list="userList" placeholder="Your name" autocomplete="off">
-        <datalist id="userList"></datalist>
-        <button class="btn" id="userBtn">Switch</button>
-      </form>
+      <span id="whoami" class="pill">👤</span>
+      <button class="btn ghost" id="logoutBtn">Log out</button>
       <span id="modelStatus" class="pill">checking model…</span>
-      <button class="btn ghost" id="newChatBtn" title="New conversation (memory is kept)">＋ New chat</button>
       <button class="btn" id="profileBtn">🧠 My profile</button>
     </div>
   </header>
 
   <main class="layout">
+    
+        <!-- CHAT HISTORY -->
+    <aside class="history">
+      <button class="btn primary" id="newChatBtn">＋ New chat</button>
+      <div id="chatList" class="chat-list"></div>
+    </aside>
+    
     <!-- CHAT -->
     <section class="chat">
       <div id="messages" class="messages">
@@ -75,6 +77,20 @@
       </div>
     </section>
   </main>
+
+  <!-- WELCOME SCREEN -->
+  <div id="welcome" class="welcome hidden">
+    <div class="welcome-box">
+      <div class="logo">🍳</div>
+      <h2>Welcome to ChefBot</h2>
+      <p class="muted">Who's cooking today?</p>
+      <div id="welcomeUsers" class="welcome-users"></div>
+      <form id="welcomeForm" class="welcome-form">
+        <input id="welcomeName" placeholder="New here? Type your name" autocomplete="off">
+        <button class="btn primary">Start</button>
+      </form>
+    </div>
+  </div>
 
   <!-- RECIPE MODAL -->
   <div id="modal" class="modal hidden">

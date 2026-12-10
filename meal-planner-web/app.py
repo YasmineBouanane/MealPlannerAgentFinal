@@ -18,6 +18,9 @@ from agent import Agent, DEFAULT_MODEL
 app = Flask(__name__, static_folder="static")
 memory.ensure_data()
 agent = Agent(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_MODEL)
+_last = memory.load_last_user()  # log back in as the last user after a restart
+if _last:
+    memory.set_user(_last)
 lock = threading.Lock()  # one request to the model at a time
 
 
@@ -126,12 +129,35 @@ def user():
         with lock:
             try:
                 memory.set_user(name)
+                memory.save_last_user(name)
             except Exception as e:
                 return jsonify({**user_info(), "error": f"{type(e).__name__}: {e}"}), 500
             current_user["name"] = name
             agent.reset()  # new person -> new conversation; their long-term memory is loaded from their folder
     return jsonify({**user_info(), "profile": memory.get_profile()})
 
+@app.post("/api/logout")
+def logout():
+    with lock:
+        memory.set_user(memory.GUEST)
+        memory.save_last_user("")
+        agent.reset()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/chats")
+def chats():
+    return jsonify({"chats": memory.list_chats(), "current": agent.chat_id})
+
+
+@app.get("/api/chats/<chat_id>")
+def open_chat(chat_id):
+    chat = memory.load_chat(chat_id)
+    if not chat:
+        return jsonify({"error": "not found"}), 404
+    with lock:
+        agent.load(chat)
+    return jsonify(chat)
 
 @app.get("/api/status")
 def status():
