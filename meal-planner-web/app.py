@@ -159,6 +159,20 @@ def open_chat(chat_id):
         agent.load(chat)
     return jsonify(chat)
 
+@app.post("/api/chats/<chat_id>/delete")
+def delete_chat(chat_id):
+    with lock:
+        memory.delete_chat(chat_id)
+        if agent.chat_id == chat_id:  # deleted the open chat -> start a fresh one
+            agent.reset()
+    return jsonify({"ok": True})
+
+
+@app.post("/api/chats/<chat_id>/rename")
+def rename_chat(chat_id):
+    memory.rename_chat(chat_id, (request.json or {}).get("title", ""))
+    return jsonify({"ok": True})
+
 @app.get("/api/status")
 def status():
     try:

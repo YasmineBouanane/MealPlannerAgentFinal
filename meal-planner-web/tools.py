@@ -88,7 +88,23 @@ def image_url(r):
 def blocked_by_profile(r):
     """Safety net: True if the recipe contains an allergen (synonyms included) or disliked food from memory."""
     return r is None or nz.recipe_conflicts(r, _blocked_words())
-
+def reasons(r, ings):
+    """Short 'why this meal' lines shown on the card."""
+    p = memory.get_profile()
+    out = []
+    used = [i["item"] for i in ings if i["have"] and _norm(i["item"]) not in PANTRY_STAPLES]
+    if used:
+        out.append("uses your " + ", ".join(used[:3]))
+    goal = p.get("goal") or ""
+    if "lose" in goal and r["calories"] <= 550:
+        out.append(f"light: {r['calories']} kcal")
+    elif "gain" in goal and r["protein_g"] >= 30:
+        out.append(f"high protein: {r['protein_g']} g")
+    if p.get("diet") and p["diet"] in r["tags"]:
+        out.append(p["diet"])
+    if p.get("allergies"):
+        out.append("no " + ", ".join(p["allergies"]))
+    return out
 
 def card(r, have=None):
     """Data the UI needs to draw one meal card / detail view."""
@@ -100,7 +116,7 @@ def card(r, have=None):
     return {"name": r["name"], "slug": slug(r["name"]), "emoji": r.get("emoji", "🍽️"),
             "image": image_url(r), "calories": r["calories"], "protein_g": r["protein_g"],
             "time_min": r.get("time_min"), "tags": r["tags"], "allergens": r["allergens"],
-            "ingredients": ings, "missing": [i["item"] for i in ings if not i["have"]], "steps": r["steps"]}
+            "ingredients": ings, "missing": [i["item"] for i in ings if not i["have"]], "steps": r["steps"], "why": reasons(r, ings)}
 
 
 # ---------- TOOLS ----------

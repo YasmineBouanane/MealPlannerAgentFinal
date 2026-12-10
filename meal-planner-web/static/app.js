@@ -110,6 +110,7 @@ function renderGrid() {
             ${m.time_min ? `<span class="stat">⏱ ${m.time_min} min</span>` : ""}
             <span class="stat ${m.missing.length ? "" : "have"}">🧺 ${have}/${m.ingredients.length} at home</span>
           </div>
+          ${m.why?.length ? `<div class="why">💡 ${m.why.map(esc).join(" · ")}</div>` : ""}
           <button class="btn steps-btn" data-steps="${esc(m.name)}">📖 Steps</button>
         </div>
       </div>`;
@@ -311,10 +312,35 @@ $("#logoutBtn").addEventListener("click", async () => {
 async function loadChats() {
   const { chats, current } = await api("/api/chats");
   $("#chatList").innerHTML = chats.length
-    ? chats.map((c) => `<button class="chat-item ${c.id === current ? "active" : ""}" data-chat="${c.id}">${esc(c.title)}<small>${esc(c.updated)}</small></button>`).join("")
+    ? chats.map((c) => `
+      <div class="chat-item ${c.id === current ? "active" : ""}" data-chat="${c.id}">
+        <span>${esc(c.title)}<small>${esc(c.updated)}</small></span>
+        <span class="chat-actions">
+          <button data-rename="${c.id}" title="Rename">✏️</button>
+          <button data-delete="${c.id}" title="Delete">🗑</button>
+        </span>
+      </div>`).join("")
     : `<p class="muted small">No saved chats yet</p>`;
 }
 $("#chatList").addEventListener("click", async (e) => {
+  const ren = e.target.closest("[data-rename]");
+  if (ren) {
+    const title = prompt("New name for this chat:");
+    if (title && title.trim()) await api(`/api/chats/${ren.dataset.rename}/rename`, { title });
+    return loadChats();
+  }
+  const del = e.target.closest("[data-delete]");
+  if (del) {
+    if (!confirm("Delete this chat?")) return;
+    const wasOpen = del.closest(".chat-item").classList.contains("active");
+    await api(`/api/chats/${del.dataset.delete}/delete`, {});
+    if (wasOpen) {
+      $("#messages").innerHTML = "";
+      addMsg("bot", "Chat deleted. Ask me something new 🙂");
+      show("emptyState");
+    }
+    return loadChats();
+  }
   const b = e.target.closest("[data-chat]");
   if (!b) return;
   const chat = await api(`/api/chats/${b.dataset.chat}`);

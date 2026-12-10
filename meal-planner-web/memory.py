@@ -250,7 +250,8 @@ def new_chat_id():
 
 def save_chat(chat_id, messages, ui):
     """messages = what the model sees, ui = what the screen shows (bubbles + meal cards)."""
-    title = next((m["text"] for m in ui if m["role"] == "user"), "New chat")
+    old = load_chat(chat_id)  # keep a title the user renamed
+    title = old["title"] if old else next((m["text"] for m in ui if m["role"] == "user"), "New chat")
     save(USER_DIR / "chats" / f"{chat_id}.json",
          {"id": chat_id, "title": title[:50], "updated": now(), "messages": messages, "ui": ui})
 
@@ -268,3 +269,18 @@ def load_chat(chat_id):
         return None
     path = USER_DIR / "chats" / f"{chat_id}.json"
     return load(path) if path.exists() else None
+
+
+
+def delete_chat(chat_id):
+    if re.fullmatch(r"\d{8}-\d{6}", str(chat_id)):
+        path = USER_DIR / "chats" / f"{chat_id}.json"
+        if path.exists():
+            path.unlink()
+
+
+def rename_chat(chat_id, title):
+    chat = load_chat(chat_id)
+    if chat and str(title).strip():
+        chat["title"] = str(title).strip()[:50]
+        save(USER_DIR / "chats" / f"{chat_id}.json", chat)

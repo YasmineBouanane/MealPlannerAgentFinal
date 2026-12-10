@@ -95,6 +95,10 @@ class Agent:
         # Fallback: the model found recipes but forgot to call show_meal_options
         if not meals and last_found:
             meals = [n for n in last_found if not tools.blocked_by_profile(tools.find_recipe(n))][:6]
+        # top up: small models often pass only 3 names -> fill up to 6 from the search results
+        if meals and len(meals) < 6:
+            extra = [n for n in last_found if n not in meals and not tools.blocked_by_profile(tools.find_recipe(n))]
+            meals = meals + extra[:6 - len(meals)]
         if meals and not pick:
             m = re.search(r"\b(\d+)\b", text)
             pick = int(m.group(1)) if m and 0 < int(m.group(1)) <= 6 else 3
