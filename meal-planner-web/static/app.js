@@ -2,7 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const state = { meals: [] };
+const state = { meals: [], favorites: [] };
 
 // ---------- helpers ----------
 async function api(url, body) {
@@ -97,6 +97,7 @@ function renderGrid() {
       const have = m.ingredients.length - m.missing.length;
       return `
       <div class="card" data-name="${esc(m.name)}">
+        <button class="fav-btn" data-fav="${esc(m.name)}" title="Favourite">${state.favorites.includes(m.name) ? "❤️" : "🤍"}</button>      
         ${photo(m)}
         <div class="card-body">
           ${m.meal ? `<div class="meal-label">${esc(m.meal)}</div>` : ""}
@@ -116,6 +117,8 @@ function renderGrid() {
 }
 
 $("#grid").addEventListener("click", (e) => {
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn) return toggleFav(favBtn.dataset.fav);
   const stepsBtn = e.target.closest("[data-steps]");
   if (stepsBtn) return openRecipe(stepsBtn.dataset.steps);
   const card = e.target.closest(".card");
@@ -148,13 +151,37 @@ function detailHTML(m) {
     </div>`;
 }
 
-function openRecipe(name) {
-  const m = state.meals.find((x) => x.name === name);
-  if (!m) return;
+async function openRecipe(name) {
+  const m = state.meals.find((x) => x.name === name) || (await api(`/api/recipe/${encodeURIComponent(name)}`));
+  if (!m || m.error) return;
+  const fav = state.favorites.includes(m.name);
   $("#modalBody").innerHTML = `
-    <div class="detail">${photo(m)}${detailHTML(m)}</div>`;
+    <div class="detail">${photo(m)}${detailHTML(m)}
+      <div class="detail-body" style="padding-top:0">
+        <div class="modal-actions"><button class="btn" data-fav="${esc(m.name)}">${fav ? "❤️ In your favourites" : "🤍 Add to favourites"}</button></div>
+      </div>
+    </div>`;
   $("#modal").classList.remove("hidden");
 }
+async function toggleFav(name) {
+  const res = await api("/api/favorites", { name });
+  if (res.error) return toast(`⚠️ ${res.error}`);
+  const added = res.favorites.includes(name);
+  state.favorites = res.favorites;
+  toast(added ? "❤️ Added to favourites" : "Removed from favourites");
+  renderGrid();
+  const modalBtn = $("#modalBody [data-fav]");
+  if (modalBtn) modalBtn.textContent = added ? "❤️ In your favourites" : "🤍 Add to favourites";
+  if (!$("#drawer").classList.contains("hidden")) loadProfile();
+}
+$("#modalBody").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fav]");
+  if (b) toggleFav(b.dataset.fav);
+});
+$("#favList").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-open-fav]");
+  if (a) { e.preventDefault(); openRecipe(a.dataset.openFav); }
+});
 function closeModal() { $("#modal").classList.add("hidden"); }
 $("#closeModal").onclick = closeModal;
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
@@ -172,8 +199,8 @@ async function loadProfile() {
   }
   $("#updatedAt").textContent = profile.updated_at ? `Last updated ${profile.updated_at}` : "";
   $("#histRequests").innerHTML = history.requests.slice(-6).reverse().map((r) => `<li>${esc(r.text)} <i>(${r.date})</i></li>`).join("") || "<li>nothing yet</li>";
-  $("#histChosen").innerHTML = history.chosen.slice(-5).reverse().map((c) => `<li>${esc(c.meals.join(", "))} <i>(${c.date})</i></li>`).join("") || "<li>nothing yet</li>";
-  $("#inventory").innerHTML = Object.entries(inventory).map(([k, v]) => `<span>${esc(k)} · ${v.qty} ${esc(v.unit)}</span>`).join("");
+  state.favorites = (await api("/api/favorites")).favorites;
+  $("#favList").innerHTML = state.favorites.map((n) => `<li><a href="#" data-open-fav="${esc(n)}">${esc(n)}</a></li>`).join("") || "<li>No favourites yet. Tap 🤍 on a meal card.</li>";  $("#inventory").innerHTML = Object.entries(inventory).map(([k, v]) => `<span>${esc(k)} · ${v.qty} ${esc(v.unit)}</span>`).join("");
 }
 $("#profileBtn").onclick = () => { loadProfile(); $("#drawer").classList.remove("hidden"); };
 $("#closeDrawer").onclick = () => $("#drawer").classList.add("hidden");
@@ -212,6 +239,7 @@ async function login(name) {
   startAs(res.current || name.trim(), res.profile);
 }
 async function startAs(name, p = {}) {
+  state.favorites = (await api("/api/favorites")).favorites;
   await api("/api/reset", { scope: "chat" }); // always start with a fresh chat
   $("#welcome").classList.add("hidden");
   $("#whoami").textContent = `👤 ${name}`;

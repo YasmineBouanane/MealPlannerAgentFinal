@@ -196,6 +196,15 @@ def weights():
 def delete_weight():
     return jsonify({"weights": memory.delete_weight(str((request.json or {}).get("date", "")))})
 
+@app.route("/api/favorites", methods=["GET", "POST"])
+def favorites():
+    if request.method == "POST":
+        r = tools.find_recipe(str((request.json or {}).get("name", "")).strip())
+        if not r:
+            return jsonify({"error": "Recipe not found"}), 404
+        return jsonify({"favorites": memory.toggle_favorite(r["name"])})
+    return jsonify({"favorites": memory.get_favorites()})
+
 @app.get("/api/status")
 def status():
     try:

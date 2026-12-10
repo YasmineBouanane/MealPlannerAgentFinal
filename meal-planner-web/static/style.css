@@ -203,3 +203,10 @@ hr { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
 .weight-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
 .weight-list li span { flex: 1; color: var(--muted); }
 .weight-list .close { width: 26px; height: 26px; font-size: 12px; }
+
+/* favourite heart on meal cards */
+.fav-btn { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border: none; border-radius: 50%;
+           background: #ffffffe6; font-size: 17px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: transform .15s; }
+.fav-btn:hover { transform: scale(1.12); }
+#favList a { color: var(--ink); text-decoration: none; }
+#favList a:hover { color: var(--accent); text-decoration: underline; }

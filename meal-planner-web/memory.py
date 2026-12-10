@@ -220,9 +220,9 @@ def summary():
             lines.append(f"- {k}: {', '.join(map(str, v)) if isinstance(v, list) else v}")
     if not lines:
         lines.append("- (empty: nothing known yet)")
-    chosen = list(dict.fromkeys(m for c in h["chosen"][-5:] for m in c["meals"]))
-    if chosen:
-        lines.append("Meals chosen recently (user liked these; avoid repeating all of them): " + ", ".join(chosen))
+    favs = get_favorites()
+    if favs:
+        lines.append("Favourite meals (the user likes these): " + ", ".join(favs[-10:]))
     inv = load(INVENTORY_FILE) if INVENTORY_FILE.exists() else {}
     if inv:
         lines.append("Kitchen inventory: " + ", ".join(inv.keys()))
@@ -307,3 +307,18 @@ def delete_weight(date):
     entries = [e for e in get_weights() if e["date"] != date]
     save(USER_DIR / "weights.json", entries)
     return entries
+
+
+
+# ---------- favourite meals: data/users/<name>/favorites.json ----------
+def get_favorites():
+    path = USER_DIR / "favorites.json"
+    return load(path) if path.exists() else []
+
+
+def toggle_favorite(name):
+    """Add the meal to the favourites, or remove it if it's already there."""
+    favs = get_favorites()
+    favs = [f for f in favs if f != name] if name in favs else favs + [name]
+    save(USER_DIR / "favorites.json", favs)
+    return favs
