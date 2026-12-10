@@ -1,8 +1,8 @@
-// ChefBot front-end: chat + meal cards + recipe modal + plan view + profile drawer
+// ChefBot front-end: chat + meal cards + recipe modal + profile drawer
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const state = { meals: [], pick: 3, selected: [] }; // selected = list of recipe names (in click order)
+const state = { meals: [] };
 
 // ---------- helpers ----------
 async function api(url, body) {
@@ -22,7 +22,7 @@ function toast(text) {
   t._h = setTimeout(() => t.classList.add("hidden"), 2600);
 }
 function show(view) {
-  for (const id of ["emptyState", "optionsView", "planView"]) $("#" + id).classList.toggle("hidden", id !== view);
+  for (const id of ["emptyState", "optionsView"]) $("#" + id).classList.toggle("hidden", id !== view);
   $("#content").scrollTop = 0;
 }
 
@@ -60,7 +60,7 @@ async function send(text) {
       toast("🧠 Profile updated");
       if (!$("#drawer").classList.contains("hidden")) loadProfile();
     }
-    if (data.meals?.length) showOptions(data.meals, data.pick || 3, text);
+    if (data.meals?.length) showOptions(data.meals, text);
         loadChats();
   } catch (e) {
     typing.remove();
@@ -83,12 +83,10 @@ $("#newChatBtn").addEventListener("click", async () => {
 });
 
 // ---------- options grid ----------
-function showOptions(meals, pick, request) {
+function showOptions(meals, request) {
   state.meals = meals;
-  state.pick = pick;
-  state.selected = [];
-  $("#optionsTitle").textContent = `Pick your ${pick} favourite meal${pick > 1 ? "s" : ""}`;
-  $("#optionsSub").textContent = `Click a card to select it · open "Steps" to see how to cook it · for: “${request}”`;
+  $("#optionsTitle").textContent = `${meals.length} meal idea${meals.length > 1 ? "s" : ""} for you`;
+  $("#optionsSub").textContent = `Click a card to see how to cook it · for: “${request}”`;
   renderGrid();
   show("optionsView");
 }
@@ -96,11 +94,9 @@ function showOptions(meals, pick, request) {
 function renderGrid() {
   $("#grid").innerHTML = state.meals
     .map((m) => {
-      const idx = state.selected.indexOf(m.name);
       const have = m.ingredients.length - m.missing.length;
       return `
-      <div class="card ${idx >= 0 ? "selected" : ""}" data-name="${esc(m.name)}">
-        <div class="check">${idx >= 0 ? idx + 1 : ""}</div>
+      <div class="card" data-name="${esc(m.name)}">
         ${photo(m)}
         <div class="card-body">
           <div class="card-title">${esc(m.name)}</div>
@@ -116,36 +112,19 @@ function renderGrid() {
       </div>`;
     })
     .join("");
-  updateSelectBar();
-}
-
-function toggleSelect(name) {
-  const i = state.selected.indexOf(name);
-  if (i >= 0) state.selected.splice(i, 1);
-  else if (state.selected.length >= state.pick) return toast(`You can pick ${state.pick}. Unselect one first.`);
-  else state.selected.push(name);
-  renderGrid();
-}
-
-function updateSelectBar() {
-  const n = state.selected.length;
-  $("#selCount").textContent = `${n} / ${state.pick} selected`;
-  $("#selThumbs").innerHTML = state.selected.map((s) => `<span>${esc(s)}</span>`).join("");
-  $("#planBtn").disabled = n !== state.pick;
 }
 
 $("#grid").addEventListener("click", (e) => {
   const stepsBtn = e.target.closest("[data-steps]");
   if (stepsBtn) return openRecipe(stepsBtn.dataset.steps);
   const card = e.target.closest(".card");
-  if (card) toggleSelect(card.dataset.name);
+  if (card) openRecipe(card.dataset.name);
 });
 
 // ---------- recipe modal ----------
-function detailHTML(m, label = "", withCooked = false) {
+function detailHTML(m) {
   return `
     <div class="detail-body">
-      ${label ? `<div class="day-label">${label}</div>` : ""}
       <h2>${m.emoji} ${esc(m.name)}</h2>
       <div class="stats" style="justify-content:flex-start">
         <span class="stat kcal">🔥 ${m.calories} kcal</span>
@@ -165,22 +144,14 @@ function detailHTML(m, label = "", withCooked = false) {
           <ol class="steps">${m.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
         </div>
       </div>
-      ${withCooked ? `<div class="cooked-row"><button class="btn primary" data-cooked="${esc(m.name)}">🍳 Cooked ✓</button>
-        <span class="muted small">removes the ingredients from your kitchen inventory</span></div>` : ""}
     </div>`;
 }
 
 function openRecipe(name) {
   const m = state.meals.find((x) => x.name === name);
   if (!m) return;
-  const selected = state.selected.includes(name);
   $("#modalBody").innerHTML = `
-    <div class="detail">${photo(m)}${detailHTML(m)}
-      <div class="detail-body" style="padding-top:0">
-        <div class="modal-actions"><button class="btn primary" id="modalSelect">${selected ? "Unselect this meal" : "✓ Select this meal"}</button></div>
-      </div>
-    </div>`;
-  $("#modalSelect").onclick = () => { toggleSelect(name); closeModal(); };
+    <div class="detail">${photo(m)}${detailHTML(m)}</div>`;
   $("#modal").classList.remove("hidden");
 }
 function closeModal() { $("#modal").classList.add("hidden"); }
@@ -188,55 +159,6 @@ $("#closeModal").onclick = closeModal;
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); $("#drawer").classList.add("hidden"); } });
 document.addEventListener("click", (e) => { if (e.target.matches(".steps li")) e.target.classList.toggle("done"); });
-
-// ---------- plan view ----------
-$("#planBtn").addEventListener("click", async () => {
-  const plan = await api("/api/plan", { meals: state.selected });
-  const c = plan.calories;
-  let budget = "";
-  if (plan.daily_target) {
-    const perMeal = Math.round(plan.daily_target * 0.35);
-    const ok = c.average_per_meal <= perMeal;
-    budget = `<div class="sum-box"><span class="muted">Dinner budget</span><b>${perMeal} kcal</b>
-      <span class="small" style="color:${ok ? "var(--green)" : "#b3261e"}">${ok ? "✓ within your target" : "⚠ above your target"}</span></div>`;
-  }
-  $("#planSummary").innerHTML = `
-    <div class="sum-box"><span class="muted">Total</span><b>${c.total_calories} kcal</b><span class="small muted">for ${plan.meals.length} meals</span></div>
-    <div class="sum-box"><span class="muted">Average per meal</span><b>${c.average_per_meal} kcal</b><span class="small muted">${c.total_protein_g} g protein in total</span></div>
-    ${budget}
-    <div class="sum-box shop"><span class="muted">🛒 Shopping list</span>
-      ${plan.shopping.length
-        ? `<ul>${plan.shopping.map((s) => `<li>${s.buy} ${esc(s.unit)} ${esc(s.item)}</li>`).join("")}</ul>`
-        : `<b style="font-size:16px;color:var(--green)">You have everything ✓</b>`}
-    </div>`;
-  $("#planMeals").innerHTML = plan.meals
-    .map((m, i) => `<div class="plan-meal">${photo(m)}${detailHTML(m, `Meal ${i + 1}`, true)}</div>`)
-    .join("");
-  show("planView");
-  toast("🧠 Saved your choice to memory");
-});
-$("#backBtn").addEventListener("click", () => show("optionsView"));
-
-// B5: "Cooked" -> subtract the recipe's ingredients from the inventory
-$("#planMeals").addEventListener("click", async (e) => {
-  const btn = e.target.closest("[data-cooked]");
-  if (!btn || btn.disabled) return;
-  btn.disabled = true;
-  btn.textContent = "Updating…";
-  try {
-    const res = await api("/api/cooked", { meal: btn.dataset.cooked });
-    if (!res.ok) throw new Error(res.error || "failed");
-    btn.textContent = "✓ Cooked";
-    btn.classList.remove("primary");
-    btn.classList.add("cooked");
-    toast(`🧺 Inventory updated after cooking ${btn.dataset.cooked}`);
-    if (!$("#drawer").classList.contains("hidden")) loadProfile();
-  } catch (err) {
-    btn.disabled = false;
-    btn.textContent = "🍳 Cooked ✓";
-    toast(`⚠️ ${err.message}`);
-  }
-});
 
 // ---------- profile drawer ----------
 async function loadProfile() {
@@ -352,7 +274,7 @@ $("#chatList").addEventListener("click", async (e) => {
     addMsg(m.role, m.text, m);
     if (m.meals?.length) last = m;
   }
-  if (last) showOptions(last.meals, last.pick || 3, last.request || ""); else show("emptyState");
+  if (last) showOptions(last.meals, last.request || ""); else show("emptyState");
   loadChats();
 });
 

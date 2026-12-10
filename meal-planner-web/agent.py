@@ -23,7 +23,7 @@ HOW TO WORK
    then call show_meal_options with 6 recipe names from the results and pick = the number of meals they asked for (default 3).
 3. Only use recipes returned by find_recipes. Never invent recipes or calories.
 4. After show_meal_options, reply in 1-2 short sentences only (the app shows the pictures, steps and calories).
-   Example: "Here are 6 light dinners using your rice, eggs and spinach - pick your 3 favourites!"
+   Example: "Here are 6 light dinners using your rice, eggs and spinach!"
 5. For other questions answer briefly. Use calculate_calorie_target if the user gives weight, height and age.
 
 WHAT YOU KNOW ABOUT THE USER (long-term memory - always respect allergies and goal):
@@ -104,7 +104,7 @@ class Agent:
             pick = int(m.group(1)) if m and 0 < int(m.group(1)) <= 6 else 3
         if meals:
             pick = min(pick, len(meals))
-            reply = f"Here are {len(meals)} ideas - pick your {pick} favourites!"
+            reply = f"Here are {len(meals)} meal ideas for you - click one to see how to cook it!"
             self.history.append({"role": "assistant", "content": reply})
 
         memory.add_request(text)

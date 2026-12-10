@@ -48,32 +48,17 @@
       <div class="empty" id="emptyState">
         <div class="empty-emoji">🥗🍛🍳</div>
         <h2>Your meal ideas will appear here</h2>
-        <p>Ask ChefBot for meals. You'll get cards with pictures: click a card to select it, or open <b>Steps</b> to see how to cook it.</p>
+        <p>Ask ChefBot for meals. You'll get cards with pictures: click a card to see how to cook it.</p>
       </div>
 
       <div id="optionsView" class="hidden">
         <div class="view-head">
           <div>
-            <h2 id="optionsTitle">Pick your meals</h2>
+            <h2 id="optionsTitle">Your meal ideas</h2>
             <p class="muted" id="optionsSub"></p>
           </div>
         </div>
         <div id="grid" class="grid"></div>
-        <div class="select-bar">
-          <span id="selCount">0 / 3 selected</span>
-          <div class="sel-thumbs" id="selThumbs"></div>
-          <button class="btn primary" id="planBtn" disabled>Show my plan →</button>
-        </div>
-      </div>
-
-      <div id="planView" class="hidden">
-        <div class="view-head">
-          <button class="btn ghost" id="backBtn">← Back to options</button>
-          <h2>Your meal plan</h2>
-          <button class="btn ghost" onclick="window.print()">🖨 Print</button>
-        </div>
-        <div id="planSummary" class="summary"></div>
-        <div id="planMeals"></div>
       </div>
     </section>
   </main>
