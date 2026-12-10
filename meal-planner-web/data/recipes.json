@@ -1925,5 +1925,1260 @@
       "Add the garlic and chopped tomatoes and simmer for 8 minutes.",
       "Stir in the spinach and the drained pasta. Season with salt and pepper."
     ]
+  },
+  {
+    "name": "Beef Tacos",
+    "emoji": "🌮",
+    "calories": 560,
+    "protein_g": 35,
+    "time_min": 20,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "photo_queries": [
+      "beef tacos",
+      "tacos"
+    ],
+    "ingredients": [
+      {
+        "item": "beef",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "tortilla",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "cheese",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "lettuce",
+        "qty": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chop the onion and tomato, shred the lettuce.",
+      "Fry the minced beef with the onion for 6-8 minutes until browned. Season with salt, pepper and a pinch of paprika.",
+      "Warm the tortillas in a dry pan for 30 seconds per side.",
+      "Fill the tortillas with beef, tomato, lettuce and cheese."
+    ]
+  },
+  {
+    "name": "Chicken Curry with Rice",
+    "emoji": "🍛",
+    "calories": 560,
+    "protein_g": 45,
+    "time_min": 35,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [],
+    "photo_queries": [
+      "chicken curry",
+      "chicken handi"
+    ],
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 75,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "curry powder",
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      }
+    ],
+    "steps": [
+      "Cook the rice according to the package.",
+      "Chop the onion, garlic and tomatoes. Cut the chicken into cubes.",
+      "Fry the onion in a little oil for 4 minutes, add the garlic and curry powder and stir 1 minute.",
+      "Add the chicken and fry 5 minutes, then add the tomatoes and a splash of water.",
+      "Simmer for 12 minutes until the chicken is cooked. Serve with the rice."
+    ]
+  },
+  {
+    "name": "Spaghetti Bolognese",
+    "emoji": "🍝",
+    "calories": 690,
+    "protein_g": 42,
+    "time_min": 40,
+    "tags": [
+      "high-protein",
+      "high-calorie"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "photo_queries": [
+      "spaghetti bolognese",
+      "bolognese"
+    ],
+    "ingredients": [
+      {
+        "item": "beef",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "pasta",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "tomato",
+        "qty": 3,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      }
+    ],
+    "steps": [
+      "Finely chop the onion, carrot and garlic.",
+      "Fry them in a little oil for 5 minutes, then add the minced beef and brown it.",
+      "Add the chopped tomatoes, salt and pepper and simmer for 20 minutes.",
+      "Meanwhile cook the pasta according to the package.",
+      "Serve the sauce on the drained pasta."
+    ]
+  },
+  {
+    "name": "Banana Pancakes",
+    "emoji": "🥞",
+    "calories": 450,
+    "protein_g": 16,
+    "time_min": 20,
+    "tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "eggs",
+      "dairy"
+    ],
+    "photo_queries": [
+      "banana pancakes",
+      "pancakes"
+    ],
+    "ingredients": [
+      {
+        "item": "flour",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "eggs",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "milk",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "item": "banana",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Mash half of the banana in a bowl.",
+      "Whisk in the egg, milk and flour until smooth.",
+      "Heat a little oil in a pan and cook small pancakes for 1-2 minutes per side.",
+      "Serve with the rest of the banana in slices."
+    ]
+  },
+  {
+    "name": "Chicken Quesadilla",
+    "emoji": "🫓",
+    "calories": 620,
+    "protein_g": 45,
+    "time_min": 20,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "photo_queries": [
+      "chicken quesadilla",
+      "quesadilla"
+    ],
+    "ingredients": [
+      {
+        "item": "tortilla",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "chicken breast",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "cheese",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "bell pepper",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Cut the chicken, pepper and onion into thin strips.",
+      "Fry the chicken for 5 minutes, add the pepper and onion and fry 3 more minutes.",
+      "Put the filling and the cheese on one tortilla and cover with the other.",
+      "Cook in a dry pan for 2-3 minutes per side until the cheese melts. Cut into quarters."
+    ]
+  },
+  {
+    "name": "Teriyaki Chicken with Rice",
+    "emoji": "🍱",
+    "calories": 560,
+    "protein_g": 46,
+    "time_min": 25,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "photo_queries": [
+      "teriyaki chicken",
+      "teriyaki"
+    ],
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 75,
+        "unit": "g"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 30,
+        "unit": "ml"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      },
+      {
+        "item": "broccoli",
+        "qty": 100,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cook the rice according to the package.",
+      "Cut the chicken into strips and fry for 6 minutes.",
+      "Add the crushed garlic, soy sauce and 2 tablespoons of water and let it thicken for 2 minutes.",
+      "Steam or boil the broccoli for 4 minutes.",
+      "Serve the chicken and broccoli on the rice."
+    ]
+  },
+  {
+    "name": "Baked Cod with Vegetables",
+    "emoji": "🐟",
+    "calories": 400,
+    "protein_g": 38,
+    "time_min": 30,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "photo_queries": [
+      "baked cod",
+      "cod"
+    ],
+    "ingredients": [
+      {
+        "item": "cod",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "potato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "zucchini",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "lemon",
+        "qty": 0.5,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 200 °C. Cut the potatoes into small cubes and roast with a little oil for 10 minutes.",
+      "Slice the zucchini and tomato and add them to the tray.",
+      "Put the cod on top, season with salt, pepper and lemon juice.",
+      "Bake 12-15 minutes until the fish flakes easily."
+    ]
+  },
+  {
+    "name": "Falafel Wrap",
+    "emoji": "🧆",
+    "calories": 580,
+    "protein_g": 22,
+    "time_min": 35,
+    "tags": [
+      "vegetarian",
+      "high-fiber"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "photo_queries": [
+      "falafel",
+      "falafel pita"
+    ],
+    "ingredients": [
+      {
+        "item": "chickpeas",
+        "qty": 1,
+        "unit": "can"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 1,
+        "unit": "clove"
+      },
+      {
+        "item": "flour",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "tortilla",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cucumber",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "greek yogurt",
+        "qty": 50,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Drain the chickpeas and mash them with the chopped onion, garlic, flour, salt and pepper.",
+      "Shape into small balls and flatten them a little.",
+      "Fry in a little oil for 3 minutes per side until golden.",
+      "Mix the yogurt with grated cucumber and a pinch of salt.",
+      "Fill the tortilla with falafel, sliced tomato and the yogurt sauce."
+    ]
+  },
+  {
+    "name": "Chickpea Salad",
+    "emoji": "🥗",
+    "calories": 380,
+    "protein_g": 15,
+    "time_min": 10,
+    "tags": [
+      "vegan",
+      "vegetarian",
+      "quick",
+      "high-fiber"
+    ],
+    "allergens": [],
+    "photo_queries": [
+      "chickpea salad"
+    ],
+    "ingredients": [
+      {
+        "item": "chickpeas",
+        "qty": 1,
+        "unit": "can"
+      },
+      {
+        "item": "cucumber",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "lemon",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Drain and rinse the chickpeas.",
+      "Dice the cucumber and tomatoes and finely chop the onion.",
+      "Mix everything with lemon juice, a little olive oil, salt and pepper."
+    ]
+  },
+  {
+    "name": "Tomato Soup",
+    "emoji": "🍅",
+    "calories": 200,
+    "protein_g": 6,
+    "time_min": 30,
+    "tags": [
+      "vegan",
+      "vegetarian"
+    ],
+    "allergens": [],
+    "photo_queries": [
+      "tomato soup"
+    ],
+    "ingredients": [
+      {
+        "item": "tomato",
+        "qty": 5,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Chop the onion, garlic, carrot and tomatoes.",
+      "Fry the onion and carrot in a little oil for 5 minutes, add the garlic.",
+      "Add the tomatoes and 300 ml of water and simmer for 20 minutes.",
+      "Blend until smooth and season with salt and pepper."
+    ]
+  },
+  {
+    "name": "Pumpkin Soup",
+    "emoji": "🎃",
+    "calories": 220,
+    "protein_g": 6,
+    "time_min": 35,
+    "tags": [
+      "vegan",
+      "vegetarian"
+    ],
+    "allergens": [],
+    "photo_queries": [
+      "pumpkin soup"
+    ],
+    "ingredients": [
+      {
+        "item": "pumpkin",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 1,
+        "unit": "clove"
+      }
+    ],
+    "steps": [
+      "Peel and cube the pumpkin, chop the onion, carrot and garlic.",
+      "Fry the onion in a little oil for 4 minutes.",
+      "Add the pumpkin, carrot, garlic and 400 ml of water and simmer for 20 minutes.",
+      "Blend until smooth and season with salt and pepper."
+    ]
+  },
+  {
+    "name": "Peanut Noodles with Tofu",
+    "emoji": "🥜",
+    "calories": 690,
+    "protein_g": 33,
+    "time_min": 20,
+    "tags": [
+      "vegan",
+      "vegetarian",
+      "high-protein",
+      "high-calorie"
+    ],
+    "allergens": [
+      "peanuts",
+      "soy",
+      "gluten"
+    ],
+    "photo_queries": [
+      "peanut noodles",
+      "noodles"
+    ],
+    "ingredients": [
+      {
+        "item": "pasta",
+        "qty": 90,
+        "unit": "g"
+      },
+      {
+        "item": "tofu",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "peanut butter",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 20,
+        "unit": "ml"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "broccoli",
+        "qty": 80,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cook the noodles according to the package. Add the broccoli for the last 3 minutes.",
+      "Cut the tofu into cubes and fry until golden, about 6 minutes.",
+      "Stir the peanut butter, soy sauce and 3 tablespoons of hot water into a sauce.",
+      "Grate the carrot and toss everything together with the sauce."
+    ]
+  },
+  {
+    "name": "Beef and Broccoli Stir-Fry",
+    "emoji": "🥦",
+    "calories": 600,
+    "protein_g": 45,
+    "time_min": 25,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "photo_queries": [
+      "beef and broccoli",
+      "beef stir fry"
+    ],
+    "ingredients": [
+      {
+        "item": "beef",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "broccoli",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 30,
+        "unit": "ml"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      },
+      {
+        "item": "rice",
+        "qty": 75,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cook the rice according to the package.",
+      "Cut the beef into thin strips and the broccoli into small florets.",
+      "Stir-fry the beef on high heat for 3 minutes, then take it out of the pan.",
+      "Stir-fry the broccoli with the garlic for 4 minutes, add a splash of water.",
+      "Return the beef, add the soy sauce, toss 1 minute and serve with the rice."
+    ]
+  },
+  {
+    "name": "Chicken Caesar Salad",
+    "emoji": "🥬",
+    "calories": 470,
+    "protein_g": 50,
+    "time_min": 20,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "photo_queries": [
+      "chicken caesar salad",
+      "caesar salad"
+    ],
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "lettuce",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "cheese",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "bread",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "greek yogurt",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "lemon",
+        "qty": 0.5,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Season the chicken and fry 6-7 minutes per side until cooked. Slice it.",
+      "Cut the bread into cubes and toast them in the pan until crispy.",
+      "Mix the yogurt with lemon juice, salt and pepper for the dressing.",
+      "Toss the lettuce with the dressing, top with chicken, croutons and grated cheese."
+    ]
+  },
+  {
+    "name": "Spinach and Cheese Pasta",
+    "emoji": "🧀",
+    "calories": 620,
+    "protein_g": 24,
+    "time_min": 20,
+    "tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "photo_queries": [
+      "spinach ricotta",
+      "spinach pasta"
+    ],
+    "ingredients": [
+      {
+        "item": "pasta",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "spinach",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "cheese",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      },
+      {
+        "item": "cream",
+        "qty": 50,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cook the pasta according to the package.",
+      "Fry the garlic in a little oil for 1 minute, add the spinach and let it wilt.",
+      "Stir in the cream and cheese until melted.",
+      "Mix with the drained pasta and season with salt and pepper."
+    ]
+  },
+  {
+    "name": "Overnight Oats with Berries",
+    "emoji": "🫐",
+    "calories": 380,
+    "protein_g": 20,
+    "time_min": 5,
+    "tags": [
+      "vegetarian",
+      "quick"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "photo_queries": [
+      "overnight oats",
+      "porridge"
+    ],
+    "ingredients": [
+      {
+        "item": "oats",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "milk",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "item": "greek yogurt",
+        "qty": 80,
+        "unit": "g"
+      },
+      {
+        "item": "berries",
+        "qty": 80,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mix the oats, milk and yogurt in a jar.",
+      "Cover and leave in the fridge overnight (at least 4 hours).",
+      "Top with the berries before eating."
+    ]
+  },
+  {
+    "name": "Avocado Toast with Egg",
+    "emoji": "🥑",
+    "calories": 520,
+    "protein_g": 20,
+    "time_min": 10,
+    "tags": [
+      "vegetarian",
+      "quick"
+    ],
+    "allergens": [
+      "gluten",
+      "eggs"
+    ],
+    "photo_queries": [
+      "avocado toast",
+      "avocado"
+    ],
+    "ingredients": [
+      {
+        "item": "bread",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "avocado",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "eggs",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "lemon",
+        "qty": 0.5,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Toast the bread.",
+      "Mash the avocado with lemon juice, salt and pepper.",
+      "Fry or poach the eggs for 3-4 minutes.",
+      "Spread the avocado on the toast and put an egg on each slice."
+    ]
+  },
+  {
+    "name": "Chicken Fried Rice",
+    "emoji": "🍚",
+    "calories": 620,
+    "protein_g": 45,
+    "time_min": 25,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "eggs",
+      "soy",
+      "gluten"
+    ],
+    "photo_queries": [
+      "chicken fried rice",
+      "fried rice"
+    ],
+    "ingredients": [
+      {
+        "item": "rice",
+        "qty": 75,
+        "unit": "g"
+      },
+      {
+        "item": "chicken breast",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "eggs",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "peas",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 20,
+        "unit": "ml"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Cook the rice and let it cool (leftover rice works best).",
+      "Cut the chicken into small pieces and fry for 5 minutes.",
+      "Add the diced carrot, onion and peas and fry 3 minutes.",
+      "Push everything aside, scramble the eggs in the pan, then mix.",
+      "Add the rice and soy sauce and stir-fry 3 more minutes."
+    ]
+  },
+  {
+    "name": "Stuffed Bell Peppers",
+    "emoji": "🫑",
+    "calories": 560,
+    "protein_g": 34,
+    "time_min": 45,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "photo_queries": [
+      "stuffed peppers",
+      "stuffed bell peppers"
+    ],
+    "ingredients": [
+      {
+        "item": "bell pepper",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "beef",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "tomato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "cheese",
+        "qty": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 190 °C and cook the rice for 10 minutes (it finishes in the oven).",
+      "Fry the minced beef with the chopped onion for 6 minutes, add the chopped tomatoes and the rice.",
+      "Cut the tops off the peppers, remove the seeds and fill them with the mixture.",
+      "Top with cheese and bake for 25 minutes."
+    ]
+  },
+  {
+    "name": "Lemon Garlic Chicken with Sweet Potato",
+    "emoji": "🍋",
+    "calories": 480,
+    "protein_g": 48,
+    "time_min": 35,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [],
+    "photo_queries": [
+      "lemon chicken",
+      "chicken sweet potato"
+    ],
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 160,
+        "unit": "g"
+      },
+      {
+        "item": "sweet potato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "broccoli",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "lemon",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 200 °C. Cube the sweet potato and roast with a little oil for 15 minutes.",
+      "Rub the chicken with crushed garlic, lemon juice, salt and pepper.",
+      "Add the chicken and broccoli to the tray and roast 18-20 minutes until the chicken is cooked."
+    ]
+  },
+  {
+    "name": "Black Bean Soup",
+    "emoji": "🫘",
+    "calories": 350,
+    "protein_g": 18,
+    "time_min": 30,
+    "tags": [
+      "vegan",
+      "vegetarian",
+      "high-fiber"
+    ],
+    "allergens": [],
+    "photo_queries": [
+      "black bean soup",
+      "bean soup"
+    ],
+    "ingredients": [
+      {
+        "item": "black beans",
+        "qty": 1,
+        "unit": "can"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      },
+      {
+        "item": "tomato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Chop the onion, garlic, carrot and tomatoes.",
+      "Fry the onion and carrot for 5 minutes, add the garlic.",
+      "Add the drained beans, tomatoes and 300 ml of water and simmer 15 minutes.",
+      "Blend half of the soup and stir it back in. Season with salt, pepper and cumin if you have it."
+    ]
+  },
+  {
+    "name": "Quinoa Salad with Feta",
+    "emoji": "🥗",
+    "calories": 430,
+    "protein_g": 17,
+    "time_min": 20,
+    "tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "photo_queries": [
+      "quinoa salad",
+      "greek salad"
+    ],
+    "ingredients": [
+      {
+        "item": "quinoa",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "cucumber",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "feta",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "lemon",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 0.25,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Rinse the quinoa and cook it in twice its volume of water for 12 minutes. Let it cool.",
+      "Dice the cucumber and tomatoes and finely chop the onion.",
+      "Mix with the quinoa, crumble the feta on top and dress with lemon juice and olive oil."
+    ]
+  },
+  {
+    "name": "Shrimp Tomato Pasta",
+    "emoji": "🦐",
+    "calories": 560,
+    "protein_g": 40,
+    "time_min": 20,
+    "tags": [
+      "high-protein"
+    ],
+    "allergens": [
+      "fish",
+      "gluten"
+    ],
+    "photo_queries": [
+      "shrimp pasta",
+      "prawn pasta"
+    ],
+    "ingredients": [
+      {
+        "item": "pasta",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "shrimp",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "garlic",
+        "qty": 3,
+        "unit": "clove"
+      },
+      {
+        "item": "tomato",
+        "qty": 3,
+        "unit": "pcs"
+      },
+      {
+        "item": "spinach",
+        "qty": 50,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cook the pasta according to the package.",
+      "Fry the garlic in a little oil for 1 minute, add the chopped tomatoes and simmer 6 minutes.",
+      "Add the shrimp and cook 3 minutes until pink.",
+      "Stir in the spinach and the drained pasta. Season with salt and pepper."
+    ]
+  },
+  {
+    "name": "Tofu Scramble",
+    "emoji": "🍳",
+    "calories": 300,
+    "protein_g": 25,
+    "time_min": 15,
+    "tags": [
+      "vegan",
+      "vegetarian",
+      "quick",
+      "low-carb",
+      "high-protein"
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "photo_queries": [
+      "tofu scramble",
+      "tofu"
+    ],
+    "ingredients": [
+      {
+        "item": "tofu",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "spinach",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 0.5,
+        "unit": "pcs"
+      },
+      {
+        "item": "bell pepper",
+        "qty": 0.5,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      "Chop the onion, pepper and tomato.",
+      "Fry the onion and pepper for 4 minutes.",
+      "Crumble the tofu into the pan with a pinch of salt, pepper and curry powder or turmeric. Fry 5 minutes.",
+      "Add the tomato and spinach and cook until the spinach wilts."
+    ]
   }
 ]
