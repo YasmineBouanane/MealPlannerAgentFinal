@@ -88,6 +88,7 @@ h3 { font-size: 15px; margin: 22px 0 8px; }
 .photo.placeholder { display: grid; place-items: center; font-size: 72px; background: linear-gradient(135deg, #fde3cf, #fbe9d8 50%, #e9f3e3); }
 .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-title { font-weight: 700; font-size: 16px; text-align: center; }
+.meal-label { text-align: center; color: var(--accent); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
 .stats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .stat { font-size: 12px; background: #f4efe9; padding: 3px 8px; border-radius: 999px; }
 .stat.kcal { background: var(--accent-soft); color: #9a4119; font-weight: 600; }

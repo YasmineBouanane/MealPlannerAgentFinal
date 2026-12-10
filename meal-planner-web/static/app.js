@@ -99,6 +99,7 @@ function renderGrid() {
       <div class="card" data-name="${esc(m.name)}">
         ${photo(m)}
         <div class="card-body">
+          ${m.meal ? `<div class="meal-label">${esc(m.meal)}</div>` : ""}
           <div class="card-title">${esc(m.name)}</div>
           <div class="stats">
             <span class="stat kcal">🔥 ${m.calories} kcal</span>

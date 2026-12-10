@@ -1,5 +1,6 @@
 """Tools the agent can call. Each returns a JSON string and never raises (robust demo)."""
 import json
+import random
 import re
 from pathlib import Path
 
@@ -106,7 +107,7 @@ def reasons(r, ings):
         out.append("no " + ", ".join(p["allergies"]))
     return out
 
-def card(r, have=None):
+def card(r, have=None, meal=None):
     """Data the UI needs to draw one meal card / detail view."""
     have = set(have or []) | set(inventory().keys())
     ings = []
@@ -116,7 +117,7 @@ def card(r, have=None):
     return {"name": r["name"], "slug": slug(r["name"]), "emoji": r.get("emoji", "🍽️"),
             "image": image_url(r), "calories": r["calories"], "protein_g": r["protein_g"],
             "time_min": r.get("time_min"), "tags": r["tags"], "allergens": r["allergens"],
-            "ingredients": ings, "missing": [i["item"] for i in ings if not i["have"]], "steps": r["steps"], "why": reasons(r, ings)}
+            "ingredients": ings, "missing": [i["item"] for i in ings if not i["have"]], "steps": r["steps"], "why": reasons(r, ings), "meal": meal}
 
 
 # ---------- TOOLS ----------
@@ -154,46 +155,103 @@ def update_inventory(ingredient, quantity=None, unit="", action="add"):
     return _out({"ok": True, "inventory": inv})
 
 
-def find_recipes(ingredients="", goal="", max_calories=None, allergies="", diet="", limit=8):
+MEAL_TYPES = ("breakfast", "lunch", "dinner")
+MEAL_WORDS = {"breakfast": "breakfast", "brunch": "breakfast", "lunch": "lunch", "dinner": "dinner", "supper": "dinner",
+              "dinners": "dinner", "lunches": "lunch", "breakfasts": "breakfast"}
+DAY_SHARE = {"breakfast": 0.25, "lunch": 0.35, "dinner": 0.40}  # how a daily calorie target is split over the day
+
+
+def meal_types_in(text):
+    """'breakfast, lunch and dinner' -> ['breakfast', 'lunch', 'dinner'] (day order, no duplicates)."""
+    found = {MEAL_WORDS[w] for w in re.findall(r"[a-z]+", str(text or "").lower()) if w in MEAL_WORDS}
+    return [t for t in MEAL_TYPES if t in found]
+
+
+def _bool(v, default=True):
+    if isinstance(v, bool):
+        return v
+    t = str(v).strip().lower()
+    return default if t in ("", "none", "null") else t not in ("false", "no", "0", "off")
+
+
+def find_recipes(ingredients="", goal="", max_calories=None, allergies="", diet="", meal_type="",
+                 use_inventory=True, avoid="", limit=8):
     profile = memory.get_profile()
     remember_ingredients(ingredients)  # A5
+    use_inventory = _bool(use_inventory)
     mentioned = set(_split(ingredients))
-    have = mentioned | set(inventory().keys())
+    have = mentioned | (set(inventory().keys()) if use_inventory else set())
     blocked = _blocked_words(allergies)  # A1
     diet = nz.diet(diet or profile.get("diet") or "") or ""
     diet = "" if diet in ("none", "null", "any", "no") else diet
     goal = nz.goal(goal or profile.get("goal") or "maintain") or "maintain"
-    max_cal = _num(max_calories)
-    if not max_cal and profile.get("daily_calorie_target"):
-        max_cal = profile["daily_calorie_target"] * 0.4  # one meal ~ 40% of the day max
-    if not max_cal and "lose" in goal:
-        max_cal = 550  # light meals for weight loss
+    types = meal_types_in(meal_type)
+    avoid = {a.strip().lower() for a in str(avoid or "").split(",") if a.strip()}
+    target = _num(profile.get("daily_calorie_target"))
     limit = int(_num(limit, 8) or 8)
 
-    out = []
-    for r in recipes():
-        items = [_norm(i["item"]) for i in r["ingredients"] if _norm(i["item"]) not in PANTRY_STAPLES]
-        if nz.recipe_conflicts(r, blocked):
-            continue
-        if diet and diet not in r["tags"]:
-            continue
-        if max_cal and r["calories"] > max_cal:
-            continue
-        uses = len([i for i in items if i in mentioned])  # bonus: uses what the user named
-        avail = [i for i in items if i in have]
-        out.append({"name": r["name"], "calories": r["calories"], "protein_g": r["protein_g"],
-                    "match_pct": round(100 * len(avail) / len(items)), "uses_your_ingredients": uses,
-                    "missing": [i for i in items if i not in have]})
+    def budget(t):
+        """Max kcal for one meal of type t (None = no limit). The strictest limit wins, so a day plan meets the target."""
+        limits = [_num(max_calories)]
+        if target:
+            limits.append(round(target * (DAY_SHARE[t] if t else 0.4)))  # one meal ~ 40% of the day max
+        limits = [x for x in limits if x]
+        if limits:
+            return min(limits)
+        if "lose" in goal:
+            return 400 if t == "breakfast" else 550  # light meals for weight loss
+        return None
 
-    if "lose" in goal:
-        out.sort(key=lambda x: (-x["uses_your_ingredients"], -x["match_pct"], x["calories"]))
-    elif "gain" in goal or "muscle" in goal:
-        out.sort(key=lambda x: (-x["uses_your_ingredients"], -x["match_pct"], -x["protein_g"]))
-    else:
-        out.sort(key=lambda x: (-x["uses_your_ingredients"], -x["match_pct"]))
-    if not out:
+    def search(t, max_cal, taken=()):
+        out = []
+        for r in recipes():
+            if r["name"] in taken:  # already used for an earlier meal of the day
+                continue
+            items = [_norm(i["item"]) for i in r["ingredients"] if _norm(i["item"]) not in PANTRY_STAPLES]
+            if nz.recipe_conflicts(r, blocked):
+                continue
+            if diet and diet not in r["tags"]:
+                continue
+            if t and t not in r.get("meal_types", MEAL_TYPES):
+                continue
+            if max_cal and r["calories"] > max_cal:
+                continue
+            uses = len([i for i in items if i in mentioned])  # bonus: uses what the user named
+            avail = [i for i in items if i in have]
+            out.append({"name": r["name"], "calories": r["calories"], "protein_g": r["protein_g"],
+                        "match_pct": round(100 * len(avail) / len(items)), "uses_your_ingredients": uses,
+                        "missing": [i for i in items if i not in have], **({"meal": t} if t else {})})
+        rnd = random.Random()
+
+        def key(x):
+            if "gain" in goal or "muscle" in goal:
+                fit = x["protein_g"]
+            elif budget(t):  # a calorie budget: aim close to it (not far below), so a day plan meets the target
+                fit = -abs(budget(t) * 0.85 - x["calories"])
+            else:
+                fit = -x["calories"] if "lose" in goal else 0
+            return (x["name"].lower() in avoid,  # meals already shown in this chat go last -> new ideas
+                    -x["uses_your_ingredients"], -x["match_pct"] if use_inventory else 0, -fit, rnd.random())
+        out.sort(key=key)
+        return out
+
+    found, budgets, over = [], {}, []
+    for t in (types or [None]):
+        max_cal = budget(t)
+        taken = {x["name"] for x in found}
+        res = search(t, max_cal, taken)
+        if not res and max_cal:  # nothing fits the budget -> show the lightest ones, and say so
+            res = sorted(search(t, None, taken), key=lambda x: x["calories"])
+            over.append(t or "meal")
+        budgets[t or "meal"] = max_cal
+        found += res[: (3 if len(types) > 1 else limit)]
+    if not found:
         return _out({"recipes": [], "message": "No recipe matches. Try relaxing max_calories or diet."})
-    return _out({"goal": goal, "recipes": out[:limit]})
+    out = {"goal": goal, "diet": diet, "meal_types": types, "budget_kcal": budgets, "daily_target": target,
+           "used_inventory": use_inventory, "recipes": found}
+    if over:
+        out["message"] = f"No {', '.join(over)} fits the calorie budget; showing the lightest ones."
+    return _out(out)
 
 
 def get_recipe(name):
@@ -324,7 +382,9 @@ TOOL_SCHEMAS = [
             {"ingredients": {**S, "description": "comma-separated ingredients the user says they have"},
              "goal": GOAL, "max_calories": {**N, "description": "max kcal per serving"},
              "allergies": {**S, "description": "comma-separated allergens to avoid"},
-             "diet": {**S, "description": "vegetarian, vegan, low-carb, high-protein or empty"}}, []),
+             "diet": {**S, "description": "vegetarian, vegan, low-carb, high-protein or empty"},
+             "meal_type": {**S, "description": "breakfast, lunch, dinner, or several comma-separated for a day plan"},
+             "use_inventory": {"type": "boolean", "description": "false when the user says to ignore what they have at home"}}, []),
     _schema("show_meal_options", "Show meal cards with pictures in the app so the user can pick. Call this after find_recipes with 6 recipe names (about twice the number of meals asked).",
             {"recipes_list": {**S, "description": "comma-separated exact recipe names from find_recipes"},
              "pick": {**N, "description": "how many meals the user should pick (e.g. 3 for '3 dinners')"}},

@@ -10,6 +10,10 @@
       "low-carb",
       "quick"
     ],
+    "meal_types": [
+      "breakfast",
+      "lunch"
+    ],
     "allergens": [
       "eggs",
       "dairy"
@@ -58,6 +62,10 @@
     "tags": [
       "vegetarian",
       "quick"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "eggs",
@@ -113,6 +121,10 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "chicken teriyaki",
@@ -158,6 +170,10 @@
     "tags": [
       "low-carb",
       "high-protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [],
     "photo_queries": [
@@ -212,6 +228,10 @@
       "vegetarian",
       "high-fiber"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "lentil soup",
@@ -263,6 +283,9 @@
       "high-protein",
       "omega-3"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "fish"
     ],
@@ -310,6 +333,10 @@
     "tags": [
       "high-protein",
       "quick"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "fish",
@@ -359,6 +386,9 @@
     "tags": [
       "vegan",
       "vegetarian"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [],
     "photo_queries": [
@@ -418,6 +448,10 @@
       "vegetarian",
       "low-carb"
     ],
+    "meal_types": [
+      "breakfast",
+      "lunch"
+    ],
     "allergens": [
       "eggs"
     ],
@@ -470,6 +504,9 @@
       "comfort",
       "high-calorie"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "beef stew",
@@ -516,6 +553,9 @@
       "vegetarian",
       "high-calorie",
       "quick"
+    ],
+    "meal_types": [
+      "breakfast"
     ],
     "allergens": [
       "peanuts",
@@ -567,6 +607,9 @@
       "quick",
       "high-protein"
     ],
+    "meal_types": [
+      "breakfast"
+    ],
     "allergens": [
       "dairy"
     ],
@@ -607,6 +650,9 @@
       "vegan",
       "vegetarian",
       "quick"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "soy"
@@ -660,6 +706,10 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [
       "fish",
       "dairy"
@@ -707,6 +757,9 @@
     "tags": [
       "high-protein",
       "high-calorie"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "gluten",
@@ -762,6 +815,10 @@
       "vegetarian",
       "high-fiber"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [
       "dairy"
     ],
@@ -812,6 +869,10 @@
     "time_min": 20,
     "tags": [
       "vegetarian"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "eggs",
@@ -866,6 +927,9 @@
       "vegan",
       "vegetarian"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "pilaf",
@@ -917,6 +981,9 @@
       "vegetarian",
       "high-protein",
       "high-fiber"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "eggs"
@@ -971,6 +1038,10 @@
       "high-protein",
       "quick"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [
       "gluten",
       "dairy"
@@ -1023,6 +1094,9 @@
     "tags": [
       "high-protein",
       "quick"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "soy"
@@ -1083,6 +1157,9 @@
       "vegetarian",
       "high-fiber"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "vegetarian chilli",
@@ -1139,6 +1216,9 @@
       "vegetarian",
       "low-carb"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "ratatouille"
@@ -1192,6 +1272,10 @@
     "tags": [
       "high-protein",
       "quick"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [],
     "photo_queries": [
@@ -1250,6 +1334,10 @@
       "vegetarian",
       "high-fiber"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [
       "gluten"
     ],
@@ -1307,6 +1395,9 @@
       "high-protein",
       "omega-3"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "fish"
     ],
@@ -1352,6 +1443,10 @@
     "tags": [
       "high-protein",
       "quick"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "fish"
@@ -1409,6 +1504,9 @@
       "high-protein",
       "low-carb"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "meatballs",
@@ -1458,6 +1556,9 @@
     "tags": [
       "high-protein",
       "quick"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "fish"
@@ -1510,6 +1611,9 @@
     "time_min": 35,
     "tags": [
       "vegetarian"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "dairy"
@@ -1564,6 +1668,10 @@
       "vegetarian",
       "high-fiber"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "sweet potato",
@@ -1613,6 +1721,10 @@
     "tags": [
       "high-protein",
       "comfort"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "gluten"
@@ -1666,6 +1778,9 @@
       "vegan",
       "vegetarian",
       "high-fiber"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "gluten"
@@ -1724,6 +1839,10 @@
       "low-carb",
       "high-protein"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [
       "dairy"
     ],
@@ -1780,6 +1899,9 @@
       "vegan",
       "vegetarian"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "aloo",
@@ -1835,6 +1957,9 @@
       "high-protein",
       "high-calorie"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "steak",
@@ -1885,6 +2010,9 @@
       "high-protein",
       "high-calorie"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "gluten"
     ],
@@ -1934,6 +2062,10 @@
     "time_min": 20,
     "tags": [
       "high-protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "gluten",
@@ -1991,6 +2123,9 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "chicken curry",
@@ -2045,6 +2180,9 @@
     "tags": [
       "high-protein",
       "high-calorie"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "gluten"
@@ -2102,6 +2240,9 @@
     "tags": [
       "vegetarian"
     ],
+    "meal_types": [
+      "breakfast"
+    ],
     "allergens": [
       "gluten",
       "eggs",
@@ -2148,6 +2289,10 @@
     "time_min": 20,
     "tags": [
       "high-protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "gluten",
@@ -2199,6 +2344,9 @@
     "time_min": 25,
     "tags": [
       "high-protein"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "soy",
@@ -2252,6 +2400,9 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "fish"
     ],
@@ -2302,6 +2453,10 @@
     "tags": [
       "vegetarian",
       "high-fiber"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "gluten",
@@ -2373,6 +2528,10 @@
       "quick",
       "high-fiber"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "chickpea salad"
@@ -2420,6 +2579,10 @@
       "vegan",
       "vegetarian"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "tomato soup"
@@ -2462,6 +2625,10 @@
     "tags": [
       "vegan",
       "vegetarian"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [],
     "photo_queries": [
@@ -2507,6 +2674,9 @@
       "vegetarian",
       "high-protein",
       "high-calorie"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "peanuts",
@@ -2565,6 +2735,9 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "soy",
       "gluten"
@@ -2616,6 +2789,10 @@
     "time_min": 20,
     "tags": [
       "high-protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "dairy",
@@ -2673,6 +2850,9 @@
     "tags": [
       "vegetarian"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "gluten",
       "dairy"
@@ -2725,6 +2905,9 @@
       "vegetarian",
       "quick"
     ],
+    "meal_types": [
+      "breakfast"
+    ],
     "allergens": [
       "dairy"
     ],
@@ -2769,6 +2952,10 @@
     "tags": [
       "vegetarian",
       "quick"
+    ],
+    "meal_types": [
+      "breakfast",
+      "lunch"
     ],
     "allergens": [
       "gluten",
@@ -2815,6 +3002,9 @@
     "time_min": 25,
     "tags": [
       "high-protein"
+    ],
+    "meal_types": [
+      "dinner"
     ],
     "allergens": [
       "eggs",
@@ -2879,6 +3069,9 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "dairy"
     ],
@@ -2934,6 +3127,9 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "lemon chicken",
@@ -2983,6 +3179,10 @@
       "vegetarian",
       "high-fiber"
     ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "allergens": [],
     "photo_queries": [
       "black bean soup",
@@ -3030,6 +3230,10 @@
     "time_min": 20,
     "tags": [
       "vegetarian"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
     ],
     "allergens": [
       "dairy"
@@ -3085,6 +3289,9 @@
     "tags": [
       "high-protein"
     ],
+    "meal_types": [
+      "dinner"
+    ],
     "allergens": [
       "fish",
       "gluten"
@@ -3139,6 +3346,10 @@
       "quick",
       "low-carb",
       "high-protein"
+    ],
+    "meal_types": [
+      "breakfast",
+      "lunch"
     ],
     "allergens": [
       "soy"
