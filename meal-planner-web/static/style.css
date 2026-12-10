@@ -182,3 +182,24 @@ hr { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
 .chat-item:hover .chat-actions { display: flex; }
 .chat-actions button { border: none; background: transparent; cursor: pointer; font-size: 13px; padding: 2px 4px; border-radius: 6px; }
 .chat-actions button:hover { background: #e9e1d8; }
+
+
+/* weight progress */
+.weight-form { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+.weight-form input { padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; color: var(--ink); }
+.weight-form input[type=number] { width: 140px; }
+.range-tabs { display: inline-flex; background: #f1ebe4; border-radius: 999px; padding: 3px; margin-bottom: 14px; }
+.range-tabs button { border: none; background: transparent; padding: 6px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); }
+.range-tabs button.active { background: var(--panel); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.chart-box { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; margin-top: 14px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid-line { stroke: var(--line); }
+.chart .axis { fill: var(--muted); font-size: 11px; }
+.chart .area { fill: var(--accent-soft); }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: #fff; stroke: var(--accent); stroke-width: 2.5; }
+.chart-empty { text-align: center; padding: 40px 0; }
+.weight-list { list-style: none; padding: 0; margin: 0; max-width: 420px; }
+.weight-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.weight-list li span { flex: 1; color: var(--muted); }
+.weight-list .close { width: 26px; height: 26px; font-size: 12px; }

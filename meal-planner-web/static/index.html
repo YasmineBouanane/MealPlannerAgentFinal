@@ -13,6 +13,7 @@
       <span id="whoami" class="pill">👤</span>
       <button class="btn ghost" id="logoutBtn">Log out</button>
       <span id="modelStatus" class="pill">checking model…</span>
+      <button class="btn" id="progressBtn">📈 Progress</button>
       <button class="btn" id="profileBtn">🧠 My profile</button>
     </div>
   </header>
@@ -59,6 +60,29 @@
           </div>
         </div>
         <div id="grid" class="grid"></div>
+      </div>
+      
+      <div id="progressView" class="hidden">
+        <div class="view-head">
+          <div>
+            <h2>📈 Weight progress</h2>
+            <p class="muted small">Tip: weigh yourself once a week, same day, same time (e.g. Monday morning).</p>
+          </div>
+        </div>
+        <form id="weightForm" class="weight-form">
+          <input type="date" id="weightDate" required>
+          <input type="number" id="weightKg" step="0.1" min="20" max="400" placeholder="Weight (kg)" required>
+          <button class="btn primary">Save</button>
+        </form>
+        <div class="range-tabs" id="rangeTabs">
+          <button data-range="week">Weekly</button>
+          <button data-range="month">Monthly</button>
+          <button data-range="year">Yearly</button>
+        </div>
+        <div id="progressStats" class="summary"></div>
+        <div class="chart-box"><div id="weightChart"></div></div>
+        <h3>All weigh-ins</h3>
+        <ul id="weightList" class="weight-list"></ul>
       </div>
     </section>
   </main>

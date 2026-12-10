@@ -7,6 +7,7 @@ Open:  http://127.0.0.1:5000
 import json
 import sys
 import threading
+from datetime import datetime
 
 import ollama
 from flask import Flask, jsonify, request, send_from_directory
@@ -172,6 +173,28 @@ def delete_chat(chat_id):
 def rename_chat(chat_id):
     memory.rename_chat(chat_id, (request.json or {}).get("title", ""))
     return jsonify({"ok": True})
+
+@app.route("/api/weights", methods=["GET", "POST"])
+def weights():
+    if request.method == "POST":
+        body = request.json or {}
+        date = str(body.get("date", ""))
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+            kg = float(body.get("kg"))
+        except (ValueError, TypeError):
+            return jsonify({"error": "Fill in a date and a weight in kg."}), 400
+        if not 20 <= kg <= 400:
+            return jsonify({"error": "That weight looks wrong (20-400 kg)."}), 400
+        if date > datetime.now().strftime("%Y-%m-%d"):
+            return jsonify({"error": "The date can't be in the future."}), 400
+        return jsonify({"weights": memory.add_weight(date, kg)})
+    return jsonify({"weights": memory.get_weights()})
+
+
+@app.post("/api/weights/delete")
+def delete_weight():
+    return jsonify({"weights": memory.delete_weight(str((request.json or {}).get("date", "")))})
 
 @app.get("/api/status")
 def status():

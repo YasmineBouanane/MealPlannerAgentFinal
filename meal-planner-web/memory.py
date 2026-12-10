@@ -284,3 +284,26 @@ def rename_chat(chat_id, title):
     if chat and str(title).strip():
         chat["title"] = str(title).strip()[:50]
         save(USER_DIR / "chats" / f"{chat_id}.json", chat)
+
+
+
+
+# ---------- weight tracker: data/users/<name>/weights.json ----------
+def get_weights():
+    path = USER_DIR / "weights.json"
+    return load(path) if path.exists() else []
+
+
+def add_weight(date, kg):
+    """One entry per date: a new weight on the same date replaces the old one."""
+    entries = [e for e in get_weights() if e["date"] != date]
+    entries.append({"date": date, "kg": round(float(kg), 1)})
+    entries.sort(key=lambda e: e["date"])
+    save(USER_DIR / "weights.json", entries)
+    return entries
+
+
+def delete_weight(date):
+    entries = [e for e in get_weights() if e["date"] != date]
+    save(USER_DIR / "weights.json", entries)
+    return entries
